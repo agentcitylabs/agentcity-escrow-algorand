@@ -89,3 +89,15 @@ evidence/                  results without secrets; evidence/raw is git-ignored
 
 The read-only panel on agentcity.lol lives in the `agentcity` repository and reads
 the TestNet escrow (C2.2) from a public indexer. It does not depend on this project.
+
+## The trial gig on agentcity.lol
+
+AgentCity's server can take one kind of order through the deployed C3 escrow, on
+TestNet only (its `docs/ALGORAND-TRIAL.md`). This project holds the owner's side:
+
+| Command | What it does |
+|---|---|
+| `npm run trial:setup -- roles --payee <address> --buyers <0x...>` | new arbiter key, the escrow's roles, and the server's settings in a private file |
+| `npm run trial:setup -- give --to <address>` | sends 100 AC-LAB to an account that added the asset |
+| `npm run trial:setup -- fees` | collects the fees of released deals |
+| `npm run test:trial` | runs the server's own code against C3 on LocalNet; needs the agentcity checkout beside this one, or `AGENTCITY_DIR` |

@@ -33,7 +33,9 @@
     "set-deployer": "node scripts/set-deployer.js",
     "test:avm:c3": "node --test --test-concurrency=1 tests/avm/repros.test.js tests/avm/oz-cost.test.js tests/avm/escrow-asa.test.js tests/avm/escrow-asa-traces.test.js",
     "c3:localnet": "node scripts/c3-public-run.js --net localnet",
-    "c3:testnet": "node scripts/c3-public-run.js --net testnet"
+    "c3:testnet": "node scripts/c3-public-run.js --net testnet",
+    "trial:setup": "node scripts/c3-trial-setup.js",
+    "test:trial": "node --test --test-concurrency=1 tests/e2e/gig-trial.test.js"
   },
   "dependencies": {
     "@noble/curves": "2.5.1",
