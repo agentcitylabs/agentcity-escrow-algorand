@@ -84,7 +84,7 @@ beforeEach(async (t) => {
   state.restart();
   server = createMapServer({
     repository: {}, allowedOrigin: "http://127.0.0.1",
-    register: [(router) => registerAlgorandTrialRoutes(router, { cfg, store: state.store, escrow: state.chain, agent: () => ({ id: "resident-1", name: "Ada" }), sessions: { addressFor: (req) => (req.headers.authorization === "Bearer buyer" ? BUYER : req.headers.authorization === "Bearer other" ? "0x" + "cd".repeat(20) : null) }, limiter: { take: () => ({ ok: true }) }, clock: () => now })],
+    register: [(router) => registerAlgorandTrialRoutes(router, { cfg, store: state.store, escrow: state.chain, agents: async () => [{ id: "resident-1", name: "Ada" }], findGig: async (id) => (id === "gig-1" ? { _id: id, agentId: "resident-1", title: "Taglines", currency: "AC-LAB", enabled: true } : null), sessions: { addressFor: (req) => (req.headers.authorization === "Bearer buyer" ? BUYER : req.headers.authorization === "Bearer other" ? "0x" + "cd".repeat(20) : null) }, limiter: { take: () => ({ ok: true }) }, clock: () => now })],
   });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -98,7 +98,7 @@ async function api(path, body, who = "buyer") {
 }
 const units = async (x) => (await assetHolding(algod, x, assetId)) ?? 0n;
 const order = async () => {
-  const r = await api("/api/algorand/trial/orders", { title: "Tagline", brief: "One tagline for a bakery." });
+  const r = await api("/api/algorand/trial/orders", { title: "Tagline", brief: "One tagline for a bakery.", gigId: "gig-1" });
   assert.equal(r.status, 201, r.error);
   return r.order;
 };
@@ -302,8 +302,8 @@ test("TRIAL-12 the faucet: a new account gets 100 in one signature, once, until 
 
 test("TRIAL-10 one order at a time, and only for the wallets named", async () => {
   const o = await order();
-  assert.equal((await api("/api/algorand/trial/orders", { title: "x", brief: "y" })).status, 409);
-  assert.equal((await api("/api/algorand/trial/orders", { title: "x", brief: "y" }, "other")).status, 403);
+  assert.equal((await api("/api/algorand/trial/orders", { title: "x", brief: "y", gigId: "gig-1" })).status, 409);
+  assert.equal((await api("/api/algorand/trial/orders", { title: "x", brief: "y", gigId: "gig-1" }, "other")).status, 403);
   assert.equal((await api(`/api/algorand/trial/orders/${o.id}`, null, "nobody")).status, 401);
   const seen = await api("/api/algorand/trial", null, "other");
   assert.equal(seen.allowed, false);
