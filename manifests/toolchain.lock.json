@@ -1,0 +1,44 @@
+{
+  "note": "Exact versions this lab was run with. Upstream checkouts are referenced by commit, never vendored.",
+  "upstream": {
+    "puya-sol": {
+      "url": "https://github.com/algorandfoundation/puya-sol",
+      "commit": "8285292d4197c786ec7d5c4c5635bb8f69b29cbc",
+      "dirty": false
+    },
+    "puya-sol/puya": {
+      "commit": "96aa606f2d2e1cb7cb4a63fbf8ca0ada38f9d70d"
+    },
+    "puya-sol/solidity": {
+      "commit": "ce47f2c8e97779e7df8b844648d3c14f6e4af292"
+    },
+    "agentcity-escrow (EVM source)": {
+      "url": "https://github.com/agentcitylabs/agentcity-escrow",
+      "commit": "06d3300b8410ded50f3d0813eb950d47cae22665"
+    },
+    "openzeppelin-contracts": {
+      "version": "5.1.0"
+    }
+  },
+  "binaries": {
+    "foundry": {
+      "version": "v1.10.1",
+      "asset": "foundry_v1.10.1_darwin_arm64.tar.gz",
+      "sha256": "c9b7a341c64bc707d61b020f22370060640a904c6e84324881b3f9fb434b9f88"
+    },
+    "goAlgorand": {
+      "version": "v5.1.2-stable",
+      "asset": "node_stable_darwin-arm64_5.1.2.tar.gz",
+      "sha256": "f1a97e360323b0d68415370546a397a7772cafb243398469673722b8040e8420"
+    },
+    "puyaSol": {
+      "sha256": "f35293079dbabfaf0310413a63956d6e574a9808f8a243d4e9f0f2de8fc9196b"
+    }
+  },
+  "packages": {
+    "algosdk": "3.9.0",
+    "github.com/algorand/falcon": "v0.2.0 (the version go-algorand v5.1.2 pins)",
+    "cmake": "cmake version 4.5.1",
+    "uv": "uv 0.13.17 (d5cdcc6f2 2026-12-16 aarch64-apple-darwin)"
+  }
+}

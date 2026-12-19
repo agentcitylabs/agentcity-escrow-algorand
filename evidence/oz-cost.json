@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-19T10:45:36.323Z",
+  "network": {
+    "genesisId": "aclab-v1",
+    "genesisHash": "DXG1OsDNPv6y2+z5hrjuvCaJGCzwdqVz6ir5Rp2fqco="
+  },
+  "openzeppelin": "5.1.0",
+  "rows": {
+    "CostBase": {
+      "programBytes": 224,
+      "opcodesFirstCall": 118,
+      "opcodesLaterCall": 110,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 28100,
+      "storageMinBalanceAtDeploy": 0
+    },
+    "CostReentrancyGuard": {
+      "programBytes": 318,
+      "opcodesFirstCall": 196,
+      "opcodesLaterCall": 190,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 40900,
+      "storageMinBalanceAtDeploy": 28100
+    },
+    "CostPausable": {
+      "programBytes": 513,
+      "opcodesFirstCall": 140,
+      "opcodesLaterCall": 134,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 40900,
+      "storageMinBalanceAtDeploy": 0
+    },
+    "CostPausablePlain": {
+      "programBytes": 404,
+      "opcodesFirstCall": 132,
+      "opcodesLaterCall": 124,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 28100,
+      "storageMinBalanceAtDeploy": 0
+    },
+    "CostOwnable2Step": {
+      "programBytes": 606,
+      "opcodesFirstCall": 148,
+      "opcodesLaterCall": 142,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 53700,
+      "storageMinBalanceAtDeploy": 28100
+    },
+    "CostOwnable2StepPlain": {
+      "programBytes": 657,
+      "opcodesFirstCall": 140,
+      "opcodesLaterCall": 140,
+      "innerTxns": 0,
+      "feesMicroAlgos": 2000,
+      "storageMinBalance": 40900,
+      "storageMinBalanceAtDeploy": 40900
+    },
+    "CostTypedERC20": {
+      "programBytes": 477,
+      "opcodesFirstCall": 855,
+      "opcodesLaterCall": 842,
+      "innerTxns": 1,
+      "feesMicroAlgos": 3000,
+      "storageMinBalance": 28100,
+      "storageMinBalanceAtDeploy": 0
+    },
+    "CostSafeERC20": {
+      "programBytes": 1018,
+      "opcodesFirstCall": 1334,
+      "opcodesLaterCall": 1326,
+      "innerTxns": 1,
+      "feesMicroAlgos": 3000,
+      "storageMinBalance": 28100,
+      "storageMinBalanceAtDeploy": 0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-19T10:46:53.664Z",
+  "os": "darwin 24.6.0 arm64",
+  "tools": {
+    "node": "v23.11.0",
+    "npm": "10.9.2",
+    "python": "Python 3.10.2",
+    "puyaSol": "puya-sol 0.1.0\nsolc: 0.8.39+commit.ce47f2c8.Darwin.appleclang\ncommit: 8285292d4197c786ec7d5c4c5635bb8f69b29cbc",
+    "puya": "puya 5.10.1",
+    "forge": "forge Version: 1.10.1",
+    "algod": "5.1.2.stable [rel/stable] (commit #395260b9)",
+    "cmake": "cmake version 4.5.1",
+    "uv": "uv 0.13.17 (d5cdcc6f2 2026-12-16 aarch64-apple-darwin)",
+    "go": "go version go1.20.3 darwin/arm64",
+    "cxx": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "algosdk": "3.9.0"
+  },
+  "upstream": {
+    "puya-sol": {
+      "url": "https://github.com/algorandfoundation/puya-sol",
+      "commit": "8285292d4197c786ec7d5c4c5635bb8f69b29cbc",
+      "dirty": false
+    },
+    "puya-sol/puya": {
+      "commit": "96aa606f2d2e1cb7cb4a63fbf8ca0ada38f9d70d"
+    },
+    "puya-sol/solidity": {
+      "commit": "ce47f2c8e97779e7df8b844648d3c14f6e4af292"
+    },
+    "agentcity-escrow (EVM source)": {
+      "url": "https://github.com/agentcitylabs/agentcity-escrow",
+      "commit": "06d3300b8410ded50f3d0813eb950d47cae22665"
+    },
+    "openzeppelin-contracts": {
+      "version": "5.1.0"
+    }
+  },
+  "escrowSources": {
+    "c2/AgentcityProjectEscrow.sol": "06b965c80ac6d9e3d347ad3de5e927402f65f605bd06fd936677844b84300543",
+    "c2.1/AgentcityProjectEscrow.sol": "649cb8056dcb04c10eb8aeb58fe4bc9a7799e6a82af73096e995a0e56567f621",
+    "c2.2/AgentcityProjectEscrow.sol": "ed62a17903652339b41adbbafb7097a918bdab7b3f69169c9401e6f2a3a5f1c8",
+    "c3/AgentcityProjectEscrowAvm.sol": "b86e117becaa8abc3e2bef8dbc9b69857d8b9bb23f5a2aa33988d44a91e5f8eb",
+    "c3/AsaToken.sol": "8ec597de4251ea68d319f98544fac3c2440008ad8d237f04137138f2602b1846",
+    "original/AgentcityProjectEscrow.sol": "f74c4c6f37b5a63bf3dde00305f731b17e90f11ed4dd164437fb8071dd49148e"
+  },
+  "network": {
+    "genesisId": "aclab-v1",
+    "genesisHash": "DXG1OsDNPv6y2+z5hrjuvCaJGCzwdqVz6ir5Rp2fqco=",
+    "build": "5.1.2 stable 395260b9",
+    "lastRound": "11041",
+    "consensus": "https://github.com/algorandfoundation/specs/tree/73c43b4a9699390884c51e2a9598d49e28373d10",
+    "maxApprovalProgramVersion": 13,
+    "devMode": true
+  },
+  "buildManifest": [
+    "root_commit=8285292d4197c786ec7d5c4c5635bb8f69b29cbc",
+    "root_tree_state=clean",
+    "solidity_commit=ce47f2c8e97779e7df8b844648d3c14f6e4af292",
+    "build_type=Release",
+    "cmake_version=4.5.1",
+    "cxx_compiler=/usr/bin/c++",
+    "boost_version=1.88.0",
+    "boost_include_dir=/opt/homebrew/include",
+    "boost_filesystem_library=/opt/homebrew/lib/libboost_filesystem.a",
+    "puya_sol_sha256=f35293079dbabfaf0310413a63956d6e574a9808f8a243d4e9f0f2de8fc9196b",
+    "source_sha256=d935b0e2c2a6fba86b8026f8629fa52a10b4fd0e95eef73ceb833815db2f337f",
+    "avm_stdlib_sha256=a85aee93760a1163ed3d3aa31837d8a885a57b7b4c902fb348230a51a0874c9c"
+  ],
+  "lockfiles": {
+    "package-lock.json": "022054d3671f2bca76a6321254c93832bd6fdd5b599480fb5d0b2e1dc3a28141",
+    "puya/uv.lock": "b6be4d4431f9d5ecf13b709bbde4580df99d23caeff4f1592e9a5e3afa6adf93"
+  }
+}

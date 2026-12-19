@@ -1,0 +1,524 @@
+{
+  "attempts": {
+    "C0-counter": {
+      "track": "C0",
+      "description": "Upstream smallest example (examples/counter/Counter.sol), default options",
+      "command": "upstream/puya-sol/build/puya-sol --source upstream/puya-sol/examples/counter/Counter.sol --output-dir build/avm/C0-counter --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 2416,
+      "programs": [
+        {
+          "path": "build/avm/C0-counter/Counter.approval.bin",
+          "bytes": 427,
+          "sha256": "0d6862d8367d96defc7f53351e01a075f3e6b8cacc951a2e1c37c4c36942d124"
+        },
+        {
+          "path": "build/avm/C0-counter/Counter.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/C0-counter/Counter.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/C0-counter.json",
+      "timestamp": "2026-12-19T10:30:52.136Z"
+    },
+    "C1-escrow-arc4-strict": {
+      "track": "C1",
+      "description": "Original AgentcityProjectEscrow.sol, exact dependency tree, default ARC-4 profile, legacy codegen (as Foundry builds it)",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/original/AgentcityProjectEscrow.sol --import-path contracts/escrow/original --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --output-dir build/avm/C1-escrow-arc4-strict --puya-path scripts/puya-backend.sh",
+      "status": "REJECTED",
+      "exitCode": 1,
+      "durationMs": 189,
+      "programs": [],
+      "arc56": [],
+      "rawEvidence": "evidence/raw/compile/C1-escrow-arc4-strict.json",
+      "timestamp": "2026-12-19T10:30:54.555Z"
+    },
+    "C1-escrow-evm-abi": {
+      "track": "C1",
+      "description": "Original AgentcityProjectEscrow.sol, exact dependency tree, --contract-abi evm profile, legacy codegen, no divergence flags",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/original/AgentcityProjectEscrow.sol --import-path contracts/escrow/original --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --contract-abi evm --output-dir build/avm/C1-escrow-evm-abi --puya-path scripts/puya-backend.sh",
+      "status": "REJECTED",
+      "exitCode": 1,
+      "durationMs": 197,
+      "programs": [],
+      "arc56": [],
+      "rawEvidence": "evidence/raw/compile/C1-escrow-evm-abi.json",
+      "timestamp": "2026-12-19T10:30:54.744Z"
+    },
+    "WP-anchor-arc4": {
+      "track": "WP",
+      "description": "Lab WorkProofAnchor.sol, default ARC-4 profile",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/work-proof/WorkProofAnchor.sol --output-dir build/avm/WP-anchor-arc4 --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1320,
+      "programs": [
+        {
+          "path": "build/avm/WP-anchor-arc4/WorkProofAnchor.approval.bin",
+          "bytes": 1059,
+          "sha256": "3e559a1ca01c1012cf670d8c9811a2819f36c2bbc2dd3cdf0b55a394a300fea0"
+        },
+        {
+          "path": "build/avm/WP-anchor-arc4/WorkProofAnchor.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/WP-anchor-arc4/WorkProofAnchor.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/WP-anchor-arc4.json",
+      "timestamp": "2026-12-19T10:46:04.044Z"
+    },
+    "C2-escrow-arc4-adapted": {
+      "track": "C2",
+      "description": "Escrow with the C2 storage-layout adaptation (contracts/escrow/c2), ARC-4 profile, legacy codegen, four divergences acknowledged by name",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/c2/AgentcityProjectEscrow.sol --import-path contracts/escrow/c2 --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --allow-divergence low-level-call-outcome --allow-divergence address-balance-units --allow-divergence msg-value-units --allow-divergence staticcall --output-dir build/avm/C2-escrow-arc4-adapted --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 3097,
+      "programs": [
+        {
+          "path": "build/avm/C2-escrow-arc4-adapted/AgentcityProjectEscrow.approval.bin",
+          "bytes": 6342,
+          "sha256": "bcd008ad4b32cdd0582029a1eb0bdb34822ab8f4e20551c27f78689e3f80b5d5"
+        },
+        {
+          "path": "build/avm/C2-escrow-arc4-adapted/AgentcityProjectEscrow.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/C2-escrow-arc4-adapted/AgentcityProjectEscrow.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/C2-escrow-arc4-adapted.json",
+      "timestamp": "2026-12-19T10:30:54.941Z"
+    },
+    "FX-lab-tokens-arc4": {
+      "track": "FIXTURE",
+      "description": "Lab ERC-20 fixtures (OpenZeppelin v5.1.0 ERC20), default ARC-4 profile",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/fixtures/LabTokens.sol --import-path . --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/FX-lab-tokens-arc4 --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 2258,
+      "programs": [
+        {
+          "path": "build/avm/FX-lab-tokens-arc4/LabTaxedToken.approval.bin",
+          "bytes": 2567,
+          "sha256": "53d99d1279b72a70f2ea76ffdee36dddb37116b86bad13f9ebbd48b1fe299334"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4/LabTaxedToken.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4/LabToken.approval.bin",
+          "bytes": 2514,
+          "sha256": "4619ca8725e574cb07ab69d7d12d02210b9719b443b31e95d7eaf36ef0382600"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4/LabToken.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/FX-lab-tokens-arc4/LabTaxedToken.arc56.json",
+        "build/avm/FX-lab-tokens-arc4/LabToken.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/FX-lab-tokens-arc4.json",
+      "timestamp": "2026-12-19T10:31:04.370Z"
+    },
+    "FX-lab-tokens-arc4-evm-routes": {
+      "track": "FIXTURE",
+      "description": "Lab ERC-20 fixtures, ARC-4 profile plus --evm-calldata-routes, so OpenZeppelin SafeERC20's raw EVM-calldata calls reach them",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/fixtures/LabTokens.sol --import-path . --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --evm-calldata-routes --output-dir build/avm/FX-lab-tokens-arc4-evm-routes --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 2390,
+      "programs": [
+        {
+          "path": "build/avm/FX-lab-tokens-arc4-evm-routes/LabTaxedToken.approval.bin",
+          "bytes": 3080,
+          "sha256": "559863cf3e4a364104a0c7a2f591c4a4034f3cca3b7a5b65b8d0e3f5fcccf7fb"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4-evm-routes/LabTaxedToken.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4-evm-routes/LabToken.approval.bin",
+          "bytes": 3028,
+          "sha256": "81a6eebdf12e08144f00ab1ca58e73daab8803a6124a0e06c5577fa793722025"
+        },
+        {
+          "path": "build/avm/FX-lab-tokens-arc4-evm-routes/LabToken.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/FX-lab-tokens-arc4-evm-routes/LabTaxedToken.arc56.json",
+        "build/avm/FX-lab-tokens-arc4-evm-routes/LabToken.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/FX-lab-tokens-arc4-evm-routes.json",
+      "timestamp": "2026-12-19T10:46:01.650Z"
+    },
+    "PQ-falcon-auth-arc4": {
+      "track": "PQ",
+      "description": "Lab FalconAuthLab.sol (AVM-only, libs/AVM.sol Crypto.falconVerify), ARC-4 profile, block.chainid as genesis hash",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/pq/FalconAuthLab.sol --allow-divergence block-chainid --output-dir build/avm/PQ-falcon-auth-arc4 --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1312,
+      "programs": [
+        {
+          "path": "build/avm/PQ-falcon-auth-arc4/FalconAuthLab.approval.bin",
+          "bytes": 1656,
+          "sha256": "5c42b4b9866fc17cbe08da1714aab81a855003670434067e3ddd7bf86cf141ce"
+        },
+        {
+          "path": "build/avm/PQ-falcon-auth-arc4/FalconAuthLab.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/PQ-falcon-auth-arc4/FalconAuthLab.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/PQ-falcon-auth-arc4.json",
+      "timestamp": "2026-12-19T10:31:10.701Z"
+    },
+    "C2.1-escrow-arc4-reserve-guard": {
+      "track": "C2.1",
+      "description": "C2 plus a native reserve guard after storage writes (contracts/escrow/c2.1), ARC-4 profile, legacy codegen, same four acknowledgements",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/c2.1/AgentcityProjectEscrow.sol --import-path contracts/escrow/c2.1 --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --allow-divergence low-level-call-outcome --allow-divergence address-balance-units --allow-divergence msg-value-units --allow-divergence staticcall --output-dir build/avm/C2.1-escrow-arc4-reserve-guard --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 3177,
+      "programs": [
+        {
+          "path": "build/avm/C2.1-escrow-arc4-reserve-guard/AgentcityProjectEscrow.approval.bin",
+          "bytes": 6403,
+          "sha256": "098c9fea4b589a18eb49c90ee6aa2e677e4cb4539350e611eddad1432b582de4"
+        },
+        {
+          "path": "build/avm/C2.1-escrow-arc4-reserve-guard/AgentcityProjectEscrow.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/C2.1-escrow-arc4-reserve-guard/AgentcityProjectEscrow.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/C2.1-escrow-arc4-reserve-guard.json",
+      "timestamp": "2026-12-19T10:30:58.041Z"
+    },
+    "FX-reentrant-token-arc4-evm-routes": {
+      "track": "FIXTURE",
+      "description": "Hostile ERC-20 for ESC-14 that calls escrow.withdraw from inside a payout, ARC-4 profile plus --evm-calldata-routes",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/fixtures/LabReentrantToken.sol --import-path . --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --evm-calldata-routes --output-dir build/avm/FX-reentrant-token-arc4-evm-routes --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1743,
+      "programs": [
+        {
+          "path": "build/avm/FX-reentrant-token-arc4-evm-routes/LabReentrantToken.approval.bin",
+          "bytes": 3440,
+          "sha256": "8486bceeb1088b3370257cefecbb8e1c47f9e65f9f2a9239dd3fe345d39710e9"
+        },
+        {
+          "path": "build/avm/FX-reentrant-token-arc4-evm-routes/LabReentrantToken.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/FX-reentrant-token-arc4-evm-routes/LabReentrantToken.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/FX-reentrant-token-arc4-evm-routes.json",
+      "timestamp": "2026-12-19T10:31:08.956Z"
+    },
+    "C2.2-escrow-arc4-depositor-storage": {
+      "track": "C2.2",
+      "description": "C2.1 plus depositor-funded storage: deposit measures the minimum balance its writes add and requires it in msg.value (contracts/escrow/c2.2), ARC-4 profile, legacy codegen, same four acknowledgements",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/c2.2/AgentcityProjectEscrow.sol --import-path contracts/escrow/c2.2 --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --allow-divergence low-level-call-outcome --allow-divergence address-balance-units --allow-divergence msg-value-units --allow-divergence staticcall --output-dir build/avm/C2.2-escrow-arc4-depositor-storage --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 3773,
+      "programs": [
+        {
+          "path": "build/avm/C2.2-escrow-arc4-depositor-storage/AgentcityProjectEscrow.approval.bin",
+          "bytes": 6430,
+          "sha256": "90bc74be1bae28117987c19b200d7d47e143f5ac59322522863953b541a5891b"
+        },
+        {
+          "path": "build/avm/C2.2-escrow-arc4-depositor-storage/AgentcityProjectEscrow.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/C2.2-escrow-arc4-depositor-storage/AgentcityProjectEscrow.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/C2.2-escrow-arc4-depositor-storage.json",
+      "timestamp": "2026-12-19T10:45:54.699Z"
+    },
+    "R-PackedAddress": {
+      "track": "REPRO",
+      "description": "Public repro: address packed beside smaller fields",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/PackedAddress.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-PackedAddress --puya-path scripts/puya-backend.sh",
+      "status": "REJECTED",
+      "expected": "REJECTED",
+      "exitCode": 1,
+      "durationMs": 47,
+      "programs": [],
+      "arc56": [],
+      "rawEvidence": "evidence/raw/compile/R-PackedAddress.json",
+      "timestamp": "2026-12-19T10:31:45.439Z"
+    },
+    "R-PackedAddressFixed": {
+      "track": "REPRO",
+      "description": "Public repro: the same data, address in its own slot",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/PackedAddressFixed.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-PackedAddressFixed --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1234,
+      "programs": [
+        {
+          "path": "build/avm/R-PackedAddressFixed/PackedAddressFixed.approval.bin",
+          "bytes": 1133,
+          "sha256": "bed96eef7a346f8b1eb481356d1ca8ea2f1f1362ef00fe2f7954a3156180528a"
+        },
+        {
+          "path": "build/avm/R-PackedAddressFixed/PackedAddressFixed.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/R-PackedAddressFixed/PackedAddressFixed.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/R-PackedAddressFixed.json",
+      "timestamp": "2026-12-19T10:31:45.489Z"
+    },
+    "R-OzPacked": {
+      "track": "REPRO",
+      "description": "Public repro: OpenZeppelin Ownable2Step then Pausable",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/OzPacked.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-OzPacked --puya-path scripts/puya-backend.sh",
+      "status": "REJECTED",
+      "expected": "REJECTED",
+      "exitCode": 1,
+      "durationMs": 54,
+      "programs": [],
+      "arc56": [],
+      "rawEvidence": "evidence/raw/compile/R-OzPacked.json",
+      "timestamp": "2026-12-19T10:31:46.724Z"
+    },
+    "R-OzReordered": {
+      "track": "REPRO",
+      "description": "Public repro: OpenZeppelin Pausable then Ownable2Step",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/OzReordered.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-OzReordered --puya-path scripts/puya-backend.sh",
+      "status": "REJECTED",
+      "expected": "REJECTED",
+      "exitCode": 1,
+      "durationMs": 103,
+      "programs": [],
+      "arc56": [],
+      "rawEvidence": "evidence/raw/compile/R-OzReordered.json",
+      "timestamp": "2026-12-19T10:32:14.952Z"
+    },
+    "R-ErrorPc": {
+      "track": "REPRO",
+      "description": "Public repro: one custom error from several branches, for sourceInfo coverage",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/ErrorPc.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-ErrorPc --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1056,
+      "programs": [
+        {
+          "path": "build/avm/R-ErrorPc/ErrorPc.approval.bin",
+          "bytes": 358,
+          "sha256": "fac1117b149cf35f94ae885e76132147c0c0aa621ed3678646e255039684eacf"
+        },
+        {
+          "path": "build/avm/R-ErrorPc/ErrorPc.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/R-ErrorPc/ErrorPc.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/R-ErrorPc.json",
+      "timestamp": "2026-12-19T10:31:46.838Z"
+    },
+    "FX-oz-cost": {
+      "track": "COST",
+      "description": "One small contract plus one OpenZeppelin 5.1.0 component at a time, default ARC-4 profile",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/fixtures/OzCost.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --allow-divergence low-level-call-outcome --output-dir build/avm/FX-oz-cost --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 2361,
+      "programs": [
+        {
+          "path": "build/avm/FX-oz-cost/CostBase.approval.bin",
+          "bytes": 224,
+          "sha256": "e2e67d7557701f165a85ceef2b7937765e4238dce90c4987a8cd7343edbc71cd"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostBase.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostOwnable2Step.approval.bin",
+          "bytes": 606,
+          "sha256": "8b53181fc3c7fa9e1ec752c59638dbede2b888c0fbbbc16e60141743fa55b3de"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostOwnable2Step.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostOwnable2StepPlain.approval.bin",
+          "bytes": 657,
+          "sha256": "85743194ba0084ab641e78dfa14a542bd6e0efdb0388ed96cc57abe6c473700f"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostOwnable2StepPlain.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostPausable.approval.bin",
+          "bytes": 513,
+          "sha256": "1a3f3ce74d30482058ade9baf78d02a4cc4e1976caff7662c1780b5e2956d89b"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostPausable.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostPausablePlain.approval.bin",
+          "bytes": 404,
+          "sha256": "a91d99707b3d5a014ed5170e7a56c025b823ab1303fe160982d25c3818b7edb8"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostPausablePlain.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostReentrancyGuard.approval.bin",
+          "bytes": 318,
+          "sha256": "e7579888947025f432abcb6e29b250d6cf515ac07ea133033f3d143e339f293a"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostReentrancyGuard.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostSafeERC20.approval.bin",
+          "bytes": 1018,
+          "sha256": "efc4a395fd046b5d21b9bbfd69d177e33dfa16fe2dfe45b8ce4733cc3878cae6"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostSafeERC20.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostTypedERC20.approval.bin",
+          "bytes": 477,
+          "sha256": "6c8f780ef4582e49f87f1b78f30cfae852e8514bbabaaa9a6e966ce73b0443d1"
+        },
+        {
+          "path": "build/avm/FX-oz-cost/CostTypedERC20.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/FX-oz-cost/CostBase.arc56.json",
+        "build/avm/FX-oz-cost/CostOwnable2Step.arc56.json",
+        "build/avm/FX-oz-cost/CostOwnable2StepPlain.arc56.json",
+        "build/avm/FX-oz-cost/CostPausable.arc56.json",
+        "build/avm/FX-oz-cost/CostPausablePlain.arc56.json",
+        "build/avm/FX-oz-cost/CostReentrancyGuard.arc56.json",
+        "build/avm/FX-oz-cost/CostSafeERC20.arc56.json",
+        "build/avm/FX-oz-cost/CostTypedERC20.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/FX-oz-cost.json",
+      "timestamp": "2026-12-19T10:32:16.405Z"
+    },
+    "R-OzSeparated": {
+      "track": "REPRO",
+      "description": "Public repro: OpenZeppelin Pausable, ReentrancyGuard, Ownable2Step",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/repros/OzSeparated.sol --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --output-dir build/avm/R-OzSeparated --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1343,
+      "programs": [
+        {
+          "path": "build/avm/R-OzSeparated/OzSeparated.approval.bin",
+          "bytes": 670,
+          "sha256": "e5c7f90d7246f24d83279f6866cb348e2f137b22c75a5cc40dbe5bacccbccbc8"
+        },
+        {
+          "path": "build/avm/R-OzSeparated/OzSeparated.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/R-OzSeparated/OzSeparated.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/R-OzSeparated.json",
+      "timestamp": "2026-12-19T10:32:15.058Z"
+    },
+    "C3-escrow-asa": {
+      "track": "C3",
+      "description": "AVM-only escrow: ASA and native tracks, amounts owed kept in the deal, depositor-funded storage returned on close (contracts/escrow/c3), ARC-4 profile, legacy codegen, the C2 acknowledgements",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/escrow/c3/AgentcityProjectEscrowAvm.sol --import-path contracts/escrow/c3 --remapping @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/ --codegen legacy --allow-divergence low-level-call-outcome --allow-divergence address-balance-units --allow-divergence msg-value-units --output-dir build/avm/C3-escrow-asa --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 3167,
+      "programs": [
+        {
+          "path": "build/avm/C3-escrow-asa/AgentcityProjectEscrowAvm.approval.bin",
+          "bytes": 5906,
+          "sha256": "59a7cd768d888976f19ee5f00bc04e1cbe9e5af96b63a306f1287767b52f6936"
+        },
+        {
+          "path": "build/avm/C3-escrow-asa/AgentcityProjectEscrowAvm.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/C3-escrow-asa/AgentcityProjectEscrowAvm.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/C3-escrow-asa.json",
+      "timestamp": "2026-12-19T10:45:58.479Z"
+    }
+  }
+}

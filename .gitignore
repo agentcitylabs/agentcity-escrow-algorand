@@ -1,0 +1,12 @@
+# Toolchain links or checkouts (scripts/link-toolchain.sh). Never vendored.
+/upstream/
+/.tools
+# Raw logs and build trees.
+/evidence/raw/
+/build/
+/out/
+node_modules/
+.env
+*.mnemonic
+*.key
+.DS_Store

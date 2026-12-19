@@ -1,0 +1,352 @@
+{
+  "network": {
+    "genesisId": "testnet-v1.0",
+    "genesisHash": "SGO1GKSzyE7IEPItTxCByw9x8FmnrCDexi9/cOUJOiI=",
+    "name": "testnet",
+    "algod": "AlgoNode public API"
+  },
+  "generatedAt": "2026-12-19T08:57:19.404Z",
+  "escrowBuild": "C2.2-escrow-arc4-depositor-storage",
+  "apps": {
+    "budget": {
+      "appId": 781709921,
+      "explorer": "https://lora.algokit.io/testnet/application/781709921"
+    },
+    "escrow": {
+      "appId": 781709922,
+      "address": "XACUI4SQBJ6S6XTKNEU2NMUNAYX6U5K7ML6AIFIU3QRMWBJYEVQH3RKF2Q",
+      "explorer": "https://lora.algokit.io/testnet/application/781709922"
+    },
+    "workProofAnchor": {
+      "appId": 781709935,
+      "explorer": "https://lora.algokit.io/testnet/application/781709935"
+    },
+    "labToken": {
+      "appId": 781709995,
+      "explorer": "https://lora.algokit.io/testnet/application/781709995"
+    }
+  },
+  "accounts": {
+    "deployer": {
+      "address": "2JTTO7FMBII2KUCD7SFG7OMB6GQDXEWV4MX72DSGFESYLGA7SCPGN54OCI",
+      "explorer": "https://lora.algokit.io/testnet/account/2JTTO7FMBII2KUCD7SFG7OMB6GQDXEWV4MX72DSGFESYLGA7SCPGN54OCI"
+    },
+    "arbiter": {
+      "address": "ECLGAXYYNY3VVOTEDP6UDONJCSO464XDMYVO55O233P2ORYQEXJBSLO7MU",
+      "explorer": "https://lora.algokit.io/testnet/account/ECLGAXYYNY3VVOTEDP6UDONJCSO464XDMYVO55O233P2ORYQEXJBSLO7MU"
+    },
+    "treasury": {
+      "address": "NRMOBD3BN3HZA77W4GX7IW3UDERR34AQE6P5GSXIQ65ZKTB2FU4QVBR5GA",
+      "explorer": "https://lora.algokit.io/testnet/account/NRMOBD3BN3HZA77W4GX7IW3UDERR34AQE6P5GSXIQ65ZKTB2FU4QVBR5GA"
+    },
+    "client": {
+      "address": "SKG4MF3D5WIHTNRJTNFXNIUVFLK5RJCOULBSZZI4ROXKCU73CWTKE4TAQQ",
+      "explorer": "https://lora.algokit.io/testnet/account/SKG4MF3D5WIHTNRJTNFXNIUVFLK5RJCOULBSZZI4ROXKCU73CWTKE4TAQQ"
+    },
+    "payee": {
+      "address": "4HXN7COH3QIAVC4S4VN7FPHPTFYQ5VBX3NII3QANAJKAO62R4AMHD3NYTU",
+      "explorer": "https://lora.algokit.io/testnet/account/4HXN7COH3QIAVC4S4VN7FPHPTFYQ5VBX3NII3QANAJKAO62R4AMHD3NYTU"
+    }
+  },
+  "orders": {
+    "jobA": "553823eb46957d3f53593514f84238b395b3e72fecf4652ec20e9b4b473b8a6b"
+  },
+  "events": [
+    {
+      "step": "fund-arbiter",
+      "txId": "SIYMM4UXJN4YBN4QMKAZRZ75E5KA4MKR45KE7B4GAE4J7LFX6DJA",
+      "microAlgos": 300000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/SIYMM4UXJN4YBN4QMKAZRZ75E5KA4MKR45KE7B4GAE4J7LFX6DJA"
+    },
+    {
+      "step": "fund-treasury",
+      "txId": "EEKAVTV4Q565M66OKCXOIDKDWGMUCSQ5QPX5MYLIVGTXFTHRHOXQ",
+      "microAlgos": 150000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/EEKAVTV4Q565M66OKCXOIDKDWGMUCSQ5QPX5MYLIVGTXFTHRHOXQ"
+    },
+    {
+      "step": "fund-payee",
+      "txId": "5EIF5Z4WFLZ4AA5OXUSA4M2DHOS5DB5Y3O6YHQOHVTV4MTYBDVQQ",
+      "microAlgos": 150000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/5EIF5Z4WFLZ4AA5OXUSA4M2DHOS5DB5Y3O6YHQOHVTV4MTYBDVQQ"
+    },
+    {
+      "step": "fund-client",
+      "txId": "37VJYZHK3B6IKNZJPA2GUPCJZEGITTMEIB3N2CJRP6ZUCCNU37FQ",
+      "microAlgos": 2100000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/37VJYZHK3B6IKNZJPA2GUPCJZEGITTMEIB3N2CJRP6ZUCCNU37FQ"
+    },
+    {
+      "step": "deploy-budget-app",
+      "appId": 781709921
+    },
+    {
+      "step": "deploy-escrow-c2.2",
+      "appId": 781709922,
+      "txId": "NL2JKHM4ARIZMP2BS5TK7IFU2KO3PRUQAAV3N5MYIO5UCY3CZGQQ",
+      "approvalBytes": 6430,
+      "extraPages": 3,
+      "explorer": "https://lora.algokit.io/testnet/transaction/NL2JKHM4ARIZMP2BS5TK7IFU2KO3PRUQAAV3N5MYIO5UCY3CZGQQ"
+    },
+    {
+      "step": "escrow-postInit",
+      "txId": "DNZLJHIPTOQQ7K7REDEXA2NLKLOYQ6EOKXIE2NSXTDO7FUQOLMQA",
+      "explorer": "https://lora.algokit.io/testnet/transaction/DNZLJHIPTOQQ7K7REDEXA2NLKLOYQ6EOKXIE2NSXTDO7FUQOLMQA"
+    },
+    {
+      "step": "deploy-work-proof-anchor",
+      "appId": 781709935,
+      "txId": "NKC2VIIMTO6QP3NPQIQTHLGP37UMTAJYVYSPOK7AZVS7EVFNN2LQ",
+      "explorer": "https://lora.algokit.io/testnet/transaction/NKC2VIIMTO6QP3NPQIQTHLGP37UMTAJYVYSPOK7AZVS7EVFNN2LQ"
+    },
+    {
+      "step": "allow-native-algo",
+      "txId": "C4JCVTJRXEDRIRPH476BJKE7HOQCIVXX4SVCOHRXISL2QQ6JETGA",
+      "explorer": "https://lora.algokit.io/testnet/transaction/C4JCVTJRXEDRIRPH476BJKE7HOQCIVXX4SVCOHRXISL2QQ6JETGA"
+    },
+    {
+      "step": "jobA-algo-deposit",
+      "txId": "E3BDCGBOZQQ6JACL7FYC2I5UVDYQRTNRHLOTNFMN5KAU3V3KYA4Q",
+      "round": "70365111",
+      "feesMicroAlgos": 5000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/E3BDCGBOZQQ6JACL7FYC2I5UVDYQRTNRHLOTNFMN5KAU3V3KYA4Q",
+      "orderId": "553823eb46957d3f53593514f84238b395b3e72fecf4652ec20e9b4b473b8a6b",
+      "storageQuotedMicroAlgos": 108200
+    },
+    {
+      "step": "jobA-algo-accept",
+      "txId": "LYX2K2K7B7P7EQVKDJTIKI7F6Z2GCQBKM6BTVA2YMQS7QR2QX7NA",
+      "round": "70365113",
+      "feesMicroAlgos": 2000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/LYX2K2K7B7P7EQVKDJTIKI7F6Z2GCQBKM6BTVA2YMQS7QR2QX7NA"
+    },
+    {
+      "step": "jobA-algo-anchor-work-proof",
+      "txId": "DY67OCT3XGT4NHF2X634UQKKJBDMY5WGESGDJBWNGMQR2JAUV7SA",
+      "appId": 781709935,
+      "digest": "ac449d89eaabf2ad4d5da50edb55670215ea3cf9437d88d75bf493cf44915fd1",
+      "explorer": "https://lora.algokit.io/testnet/transaction/DY67OCT3XGT4NHF2X634UQKKJBDMY5WGESGDJBWNGMQR2JAUV7SA"
+    },
+    {
+      "step": "jobA-algo-release",
+      "txId": "F5XCA5SNABPQHNUGDZPAXQNE6HNHFK3KGV53PHNCPHWMAUZYNTRA",
+      "round": "70365117",
+      "feesMicroAlgos": 3000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/F5XCA5SNABPQHNUGDZPAXQNE6HNHFK3KGV53PHNCPHWMAUZYNTRA"
+    },
+    {
+      "step": "jobA-algo-payee-withdraw",
+      "txId": "TX2J6UOSGL77JAVZTE4YTJLIVNLQVJ2BHXCF4QLCLVOJDWKEDGMQ",
+      "round": "70365119",
+      "feesMicroAlgos": 3000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/TX2J6UOSGL77JAVZTE4YTJLIVNLQVJ2BHXCF4QLCLVOJDWKEDGMQ"
+    },
+    {
+      "step": "jobA-algo-treasury-withdraw",
+      "txId": "RNWEK7P6PO24JHAWNA22NS5ITCLYIYXYQHN5ING3VS2VHG2MIQ2A",
+      "round": "70365121",
+      "feesMicroAlgos": 3000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/RNWEK7P6PO24JHAWNA22NS5ITCLYIYXYQHN5ING3VS2VHG2MIQ2A"
+    },
+    {
+      "step": "jobB-algo-deposit",
+      "txId": "L4PSXRJ2WX6PDWPB7HGXSYRDHTGADE3FQRQVAYZDBZZXWBHPI3KQ",
+      "round": "70365123",
+      "feesMicroAlgos": 5000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/L4PSXRJ2WX6PDWPB7HGXSYRDHTGADE3FQRQVAYZDBZZXWBHPI3KQ",
+      "orderId": "331e382367ad3bf831ff752e93570a0fd2f72ac1c5fcd7aca0a61c3a99cb60f2"
+    },
+    {
+      "step": "jobB-algo-refund",
+      "txId": "GQCECGPSUP6VXO6375XRB3JE5LKAZXVXTBRVTUL3RVAP3TEKLEBQ",
+      "round": "70365125",
+      "feesMicroAlgos": 2000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/GQCECGPSUP6VXO6375XRB3JE5LKAZXVXTBRVTUL3RVAP3TEKLEBQ"
+    },
+    {
+      "step": "jobB-algo-client-withdraw",
+      "txId": "IFSNZNEQ3BQCNQMPJZ7YNEOZXI6SXZSE6JVYU2KIAWOUG3BSIU3A",
+      "round": "70365127",
+      "feesMicroAlgos": 3000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/IFSNZNEQ3BQCNQMPJZ7YNEOZXI6SXZSE6JVYU2KIAWOUG3BSIU3A"
+    },
+    {
+      "step": "deploy-lab-token",
+      "appId": 781709995,
+      "txId": "GPP34B3WIJE6H2CN7POAPFV7XCAW4QYEUFWIKOEMPT2QL5YV3U3A",
+      "explorer": "https://lora.algokit.io/testnet/transaction/GPP34B3WIJE6H2CN7POAPFV7XCAW4QYEUFWIKOEMPT2QL5YV3U3A"
+    },
+    {
+      "step": "allow-lab-token",
+      "txId": "FPOBHCCFHBBL4VQLZQWM272DQXUB3DOX4ON4M446DVRMPKZBZEMA",
+      "explorer": "https://lora.algokit.io/testnet/transaction/FPOBHCCFHBBL4VQLZQWM272DQXUB3DOX4ON4M446DVRMPKZBZEMA"
+    },
+    {
+      "step": "mint-lab-token",
+      "txId": "QMY6HSREAX5PDGWHZRA3PGZL2V2D4QG43T6SHSBAZUXASY5AETGQ",
+      "explorer": "https://lora.algokit.io/testnet/transaction/QMY6HSREAX5PDGWHZRA3PGZL2V2D4QG43T6SHSBAZUXASY5AETGQ"
+    },
+    {
+      "step": "jobC-token-approve",
+      "txId": "7ZYHKR3RA2I3YZXMSBYOQJ6EK65FYZY4DU3AKEP6TAMPMOYRL6BA",
+      "explorer": "https://lora.algokit.io/testnet/transaction/7ZYHKR3RA2I3YZXMSBYOQJ6EK65FYZY4DU3AKEP6TAMPMOYRL6BA"
+    },
+    {
+      "step": "jobC-token-deposit",
+      "txId": "F3LDETOVEHST3L3X46L3TGG5UOZSFTKJGKJPENODZHMSSLKSGVOA",
+      "round": "70365141",
+      "feesMicroAlgos": 12000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/F3LDETOVEHST3L3X46L3TGG5UOZSFTKJGKJPENODZHMSSLKSGVOA",
+      "orderId": "66e2bc48bed013e064c28b1b40750e5313b533caadfec70a7a28ab942f3be9db"
+    },
+    {
+      "step": "jobC-token-accept",
+      "txId": "P2DZOLN6I7ROWADES2STIBWZJ7MOYZC2WULI7HBTIPATFMUDJOPA",
+      "round": "70365143",
+      "feesMicroAlgos": 2000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/P2DZOLN6I7ROWADES2STIBWZJ7MOYZC2WULI7HBTIPATFMUDJOPA"
+    },
+    {
+      "step": "jobC-token-anchor-work-proof",
+      "txId": "EYCCOWDOQ5SM6OYXNRFWLDNZIOQPR7WYCOPV23OVG5BTWWTLM7AA",
+      "appId": 781709935,
+      "digest": "fba75d00c776a4ac4d2337605e694388799578ef1792fb498198038ec0b65c89",
+      "explorer": "https://lora.algokit.io/testnet/transaction/EYCCOWDOQ5SM6OYXNRFWLDNZIOQPR7WYCOPV23OVG5BTWWTLM7AA"
+    },
+    {
+      "step": "jobC-token-release",
+      "txId": "SZAEGKRNOE3OCPXZ7TRBCUK5F6KHVM6W7TIKM53WVNYSMGQCSZFQ",
+      "round": "70365147",
+      "feesMicroAlgos": 3000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/SZAEGKRNOE3OCPXZ7TRBCUK5F6KHVM6W7TIKM53WVNYSMGQCSZFQ"
+    },
+    {
+      "step": "jobC-token-payee-withdraw",
+      "txId": "DPPDPAOQYV2FE2IPLBYNETOXRDFOGBQTCSYNBZLJF3YPMTFMFGVQ",
+      "round": "70365149",
+      "feesMicroAlgos": 5000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/DPPDPAOQYV2FE2IPLBYNETOXRDFOGBQTCSYNBZLJF3YPMTFMFGVQ"
+    },
+    {
+      "step": "jobC-token-treasury-withdraw",
+      "txId": "VNDVPJKAIMBVRAL37PRRID4RLGEFVJRJWROUSMOKJTUCGBMWVAIQ",
+      "round": "70365151",
+      "feesMicroAlgos": 5000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/VNDVPJKAIMBVRAL37PRRID4RLGEFVJRJWROUSMOKJTUCGBMWVAIQ"
+    },
+    {
+      "step": "recover-escrow-surplus",
+      "txId": "H4FWHV6R542CKZJSCVUASFIOWPPE5U2OQJK45OGRB27QETN5JH4Q",
+      "recoveredMicroAlgos": 772400,
+      "explorer": "https://lora.algokit.io/testnet/transaction/H4FWHV6R542CKZJSCVUASFIOWPPE5U2OQJK45OGRB27QETN5JH4Q"
+    },
+    {
+      "step": "close-arbiter",
+      "txId": "6EPV6ZVBB4LOIL6FD353D5FQVGKDVUGTE3SD2RGPHRBH4RXZAXPQ",
+      "microAlgos": 284000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/6EPV6ZVBB4LOIL6FD353D5FQVGKDVUGTE3SD2RGPHRBH4RXZAXPQ"
+    },
+    {
+      "step": "close-treasury",
+      "txId": "BHZTO7OVWK7W2K7LA37BR5OFNJKLQNTE6TLQLD2LN6G4SNXXGDTA",
+      "microAlgos": 167000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/BHZTO7OVWK7W2K7LA37BR5OFNJKLQNTE6TLQLD2LN6G4SNXXGDTA"
+    },
+    {
+      "step": "close-client",
+      "txId": "H47FFVMCBYSC7OZ7ZMFTYMG526NC42FOCST4VI443KSYOPHZFGQA",
+      "microAlgos": 748400,
+      "explorer": "https://lora.algokit.io/testnet/transaction/H47FFVMCBYSC7OZ7ZMFTYMG526NC42FOCST4VI443KSYOPHZFGQA"
+    },
+    {
+      "step": "close-payee",
+      "txId": "OSGGNTMJNCFJKUIU4J7XLRTV2DKQHG7FMVOOAO2MNHB7ILY7GYIQ",
+      "microAlgos": 1117000,
+      "explorer": "https://lora.algokit.io/testnet/transaction/OSGGNTMJNCFJKUIU4J7XLRTV2DKQHG7FMVOOAO2MNHB7ILY7GYIQ"
+    }
+  ],
+  "checks": [
+    {
+      "name": "jobA-algo: deposit leaves the deal Funded",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: accept leaves the deal Accepted",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: anchored Work Proof verifies",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: release leaves the deal Released",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: payee received amount minus 2.5% fee",
+      "ok": true,
+      "expected": 975000,
+      "observed": 975000
+    },
+    {
+      "name": "jobB: refund leaves the deal Refunded",
+      "ok": true
+    },
+    {
+      "name": "jobB: client got the full principal back",
+      "ok": true,
+      "expected": 500000,
+      "observed": 500000
+    },
+    {
+      "name": "jobC-token: deposit leaves the deal Funded",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: accept leaves the deal Accepted",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: anchored Work Proof verifies",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: release leaves the deal Released",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: payee received amount minus 2.5% fee",
+      "ok": true,
+      "expected": 4875000,
+      "observed": 4875000
+    },
+    {
+      "name": "escrow holds no native principal after every job settled",
+      "ok": true,
+      "held": "0"
+    },
+    {
+      "name": "escrow spendable balance covers what it holds",
+      "ok": true,
+      "amount": 1324600,
+      "minBalance": 552200
+    },
+    {
+      "name": "after recoverSurplus the escrow keeps only its minimum balance",
+      "ok": true,
+      "amount": 552200,
+      "minBalance": 552200
+    }
+  ],
+  "cost": {
+    "deployerStartMicroAlgos": 10000000,
+    "deployerEndMicroAlgos": 8659800,
+    "spentMicroAlgos": 1340200,
+    "lockedInAppsNote": "application minimum balances, escrow funding and deal boxes stay with the applications",
+    "escrowAccount": {
+      "amount": 552200,
+      "minBalance": 552200
+    }
+  },
+  "pass": true
+}

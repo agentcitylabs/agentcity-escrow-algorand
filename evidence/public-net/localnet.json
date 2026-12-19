@@ -1,0 +1,352 @@
+{
+  "network": {
+    "genesisId": "aclab-v1",
+    "genesisHash": "DXG1OsDNPv6y2+z5hrjuvCaJGCzwdqVz6ir5Rp2fqco=",
+    "name": "localnet",
+    "algod": "127.0.0.1:4001 (DevMode)"
+  },
+  "generatedAt": "2026-12-19T08:53:37.044Z",
+  "escrowBuild": "C2.2-escrow-arc4-depositor-storage",
+  "apps": {
+    "budget": {
+      "appId": 25693,
+      "explorer": null
+    },
+    "escrow": {
+      "appId": 25694,
+      "address": "RBIT2LVV2DNSVZMXWOC4G3FNCWN3HNXDHUE326YIF7GIIUBSAHK4UWCCLM",
+      "explorer": null
+    },
+    "workProofAnchor": {
+      "appId": 25698,
+      "explorer": null
+    },
+    "labToken": {
+      "appId": 25731,
+      "explorer": null
+    }
+  },
+  "accounts": {
+    "deployer": {
+      "address": "XOP7TITBEUSDGZTEMINIWJ3SUMGEMCMESMXSGCLKJVXNCR3723PIWFGMUY",
+      "explorer": null
+    },
+    "arbiter": {
+      "address": "3PBQV5GLWRBMZSYHETTAGEMF6W5ZE4LA7ZB5YTHARR2F7CCPZJKM6FUL4A",
+      "explorer": null
+    },
+    "treasury": {
+      "address": "LFRRJT5N44Q2KSKHBR4REMRNGUXDIU2RH4P5RXU6SOUBETSU3TJY2S475Q",
+      "explorer": null
+    },
+    "client": {
+      "address": "4I3GRUR654JRPI3GSGHI3QB2QIJWKGNL5ZORSFPO4CMKGHQ5Z6A3ZJG42Q",
+      "explorer": null
+    },
+    "payee": {
+      "address": "EQRM7AMLILIEMRT4IQ4DNWFNZEP3EFHNTDMF3UORSSKAZUL44TIDBOLDVE",
+      "explorer": null
+    }
+  },
+  "orders": {
+    "jobA": "876192adc0d9c59cd0770225f7ea906e04fb7229492bb6b4323b0ed0eff7912c"
+  },
+  "events": [
+    {
+      "step": "fund-arbiter",
+      "txId": "STTZWXBOJTPBYVUCK7XCXDVFRJCDFZHQ4EDN5QKSP5BM6IGTW4FA",
+      "microAlgos": 300000,
+      "explorer": null
+    },
+    {
+      "step": "fund-treasury",
+      "txId": "R5ITE2UW3XS3Z3UH352YXSPYK5UUWZAWPVXFUNXTWF576YWWF27Q",
+      "microAlgos": 150000,
+      "explorer": null
+    },
+    {
+      "step": "fund-payee",
+      "txId": "Q5FXEKP56XOHUTTUCSMLCRCHU5BDAZP76ZU64JU3CUS73Q3G6CPA",
+      "microAlgos": 150000,
+      "explorer": null
+    },
+    {
+      "step": "fund-client",
+      "txId": "N452NEUDWYTM4J3WLRHR5RYDMKODHAFBZFZ2CBQKMXPHID2OIWNA",
+      "microAlgos": 2100000,
+      "explorer": null
+    },
+    {
+      "step": "deploy-budget-app",
+      "appId": 25693
+    },
+    {
+      "step": "deploy-escrow-c2.2",
+      "appId": 25694,
+      "txId": "OB5UV5IL72PGSZUFU4IE7W7Y7L3KC74OZ2OBD2ABTPLYJ74SFLFQ",
+      "approvalBytes": 6430,
+      "extraPages": 3,
+      "explorer": null
+    },
+    {
+      "step": "escrow-postInit",
+      "txId": "FEQET5HKXN2WMP52KKDBNHM7Y2HFXRND2L75UEAHYIB4RHPU6UNQ",
+      "explorer": null
+    },
+    {
+      "step": "deploy-work-proof-anchor",
+      "appId": 25698,
+      "txId": "MMYTZNQXL3HKUA5EPZRAL6IDQHQCXOVVYFHABAIH56ZL75WH3U5Q",
+      "explorer": null
+    },
+    {
+      "step": "allow-native-algo",
+      "txId": "3ULKZ2W5X6GQTSUZ2VHUO56Q63BQMFINJ6BVRUGOE5NIDMTTWXBQ",
+      "explorer": null
+    },
+    {
+      "step": "jobA-algo-deposit",
+      "txId": "3IZP2GDXTDEEQYXGQGXTPNSVHIMPZMLR5NLTOWSW725UIBVV2OGQ",
+      "round": "7832",
+      "feesMicroAlgos": 5000,
+      "explorer": null,
+      "orderId": "876192adc0d9c59cd0770225f7ea906e04fb7229492bb6b4323b0ed0eff7912c",
+      "storageQuotedMicroAlgos": 108200
+    },
+    {
+      "step": "jobA-algo-accept",
+      "txId": "GNNF7RJDC3B4NZHVAJL26FGNNFMCEMMIEMSRY2TNXBGOTM64JBDA",
+      "round": "7833",
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-algo-anchor-work-proof",
+      "txId": "ESCAWEAO5OQOMSIJEBO777SVMHLR757QXNX6T2RS645VNCKRB5LA",
+      "appId": 25698,
+      "digest": "d4bf7eec2300746c101254ec534c5a13a187affce88dd061cbccc1b5dc90d13e",
+      "explorer": null
+    },
+    {
+      "step": "jobA-algo-release",
+      "txId": "7HGCFNSUGH45GUCETLIK6CAWPLWVPPLLAMRTG2MXMKLOIFZN5KXQ",
+      "round": "7835",
+      "feesMicroAlgos": 3000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-algo-payee-withdraw",
+      "txId": "X2DKLXEBWDXYG6IW2YIAKZ6ACZ5CZYXAKLLGMOPRC5ORKASDDKSQ",
+      "round": "7836",
+      "feesMicroAlgos": 3000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-algo-treasury-withdraw",
+      "txId": "Y2FFSGJWVG3DIXPKRPWDDPSBKDC6JJ5WSSXU3PJMQT47B3BZDMZA",
+      "round": "7837",
+      "feesMicroAlgos": 3000,
+      "explorer": null
+    },
+    {
+      "step": "jobB-algo-deposit",
+      "txId": "F4LMNMHWYDUOJCMQSBRIMIZLZUS6BXMYWW5IGBCMYC2VDASZMHPA",
+      "round": "7838",
+      "feesMicroAlgos": 5000,
+      "explorer": null,
+      "orderId": "979a399988772573c735474ee8ec91f7908ada01d0e9fbac05a50d357bf00a08"
+    },
+    {
+      "step": "jobB-algo-refund",
+      "txId": "FYCH7D6RY6TCCJNO6WS4EBV7JAGITFEQ3UOAKCCTAM24Q3SX65QA",
+      "round": "7839",
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobB-algo-client-withdraw",
+      "txId": "HDUFJLKVGM5S4KNIGTDK7DNDDIYQNFO275FI5C2XFS5ZSYJGFKEA",
+      "round": "7840",
+      "feesMicroAlgos": 3000,
+      "explorer": null
+    },
+    {
+      "step": "deploy-lab-token",
+      "appId": 25731,
+      "txId": "RYCQT6JP32CEDY6FAN4LVUHUU7UKBGG45NKZQGRVLJ32SKWIBKTQ",
+      "explorer": null
+    },
+    {
+      "step": "allow-lab-token",
+      "txId": "OSBCGHZ5YOTSIX2TYEBU7OHW3ALZGXTDEC4PC6EIKX2QGVL443EQ",
+      "explorer": null
+    },
+    {
+      "step": "mint-lab-token",
+      "txId": "2J2R6RAROJL3UCCRVSPPKNVQPRDMGAGEZX3ZJNTV5GXRCUL3JQSQ",
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-approve",
+      "txId": "PWSELMSU23LV5LGV2GGYK2GCWHATNVPZTTWHUY7GKXPKA43QNPXQ",
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-deposit",
+      "txId": "GVY5CMB3PUFVC4CTG2UJW5A22VUKWAEW46KXMKSKJ4APMLOCXHRA",
+      "round": "7847",
+      "feesMicroAlgos": 12000,
+      "explorer": null,
+      "orderId": "5bfc0fe4ca7761d669a4d45d726a674f114fec5b713dfaf95d1dd4496ce38d78"
+    },
+    {
+      "step": "jobC-token-accept",
+      "txId": "BQOX5WWIAN7YFC663KMXB6DNQHLJUIMD6B7MBCF2MK4YPIPPIRLQ",
+      "round": "7848",
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-anchor-work-proof",
+      "txId": "CW5KGI5QKT2M6BHW7UQGINTJHM4PTAV6AVC5SPXAI3QODBEPLASQ",
+      "appId": 25698,
+      "digest": "0975100f252acddfe513d51291a5f4f519d7bcce4e6ba86f62fe5c76b9de5c0a",
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-release",
+      "txId": "TOKW47NJRZXMI6FBFJFBN6ROYJAEULOJQ27UBRCRBQW6VKEVWBFQ",
+      "round": "7850",
+      "feesMicroAlgos": 3000,
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-payee-withdraw",
+      "txId": "222ZG52JOR5HKXIDBZOZSZRUXBOHLG7B6HEV7LXJWCVFTKODG6MQ",
+      "round": "7851",
+      "feesMicroAlgos": 5000,
+      "explorer": null
+    },
+    {
+      "step": "jobC-token-treasury-withdraw",
+      "txId": "D6FS6JGI2WFJIIVU6YZBHDWO3EADI5RY75A7NPCSS2YVEBFXDR6A",
+      "round": "7852",
+      "feesMicroAlgos": 5000,
+      "explorer": null
+    },
+    {
+      "step": "recover-escrow-surplus",
+      "txId": "THEJEYKT6X7SNZ66JCCQIEND77H5YBW7FA6YBMUTMDRYDLDUHLPQ",
+      "recoveredMicroAlgos": 772401,
+      "explorer": null
+    },
+    {
+      "step": "close-arbiter",
+      "txId": "5TL5FN3QSKY6W2UELPLMTQOEKP6AMSWVJY6Z4FSOEC5VF4M5MTNA",
+      "microAlgos": 284000,
+      "explorer": null
+    },
+    {
+      "step": "close-treasury",
+      "txId": "57JTLBZUOJYY6J4JQG2WPYJWMNY23IWRSNPCWLPGWH3XAD6ASHLQ",
+      "microAlgos": 167000,
+      "explorer": null
+    },
+    {
+      "step": "close-client",
+      "txId": "WI56BJYKIEFZUFYHFHOP5DG56P2UYBL6LYISN3OSHH54VTDI3VKQ",
+      "microAlgos": 748400,
+      "explorer": null
+    },
+    {
+      "step": "close-payee",
+      "txId": "I7ZKXZUVY3QER5TXK6Z5NOWKHGN3A2KJ7OND4TPVWZWKOFJUTPOQ",
+      "microAlgos": 1117001,
+      "explorer": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "jobA-algo: deposit leaves the deal Funded",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: accept leaves the deal Accepted",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: anchored Work Proof verifies",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: release leaves the deal Released",
+      "ok": true
+    },
+    {
+      "name": "jobA-algo: payee received amount minus 2.5% fee",
+      "ok": true,
+      "expected": 975000,
+      "observed": 975000
+    },
+    {
+      "name": "jobB: refund leaves the deal Refunded",
+      "ok": true
+    },
+    {
+      "name": "jobB: client got the full principal back",
+      "ok": true,
+      "expected": 500000,
+      "observed": 500000
+    },
+    {
+      "name": "jobC-token: deposit leaves the deal Funded",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: accept leaves the deal Accepted",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: anchored Work Proof verifies",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: release leaves the deal Released",
+      "ok": true
+    },
+    {
+      "name": "jobC-token: payee received amount minus 2.5% fee",
+      "ok": true,
+      "expected": 4875000,
+      "observed": 4875000
+    },
+    {
+      "name": "escrow holds no native principal after every job settled",
+      "ok": true,
+      "held": "0"
+    },
+    {
+      "name": "escrow spendable balance covers what it holds",
+      "ok": true,
+      "amount": 1324601,
+      "minBalance": 552200
+    },
+    {
+      "name": "after recoverSurplus the escrow keeps only its minimum balance",
+      "ok": true,
+      "amount": 552200,
+      "minBalance": 552200
+    }
+  ],
+  "cost": {
+    "deployerStartMicroAlgos": 19000000,
+    "deployerEndMicroAlgos": 17659817,
+    "spentMicroAlgos": 1340183,
+    "lockedInAppsNote": "application minimum balances, escrow funding and deal boxes stay with the applications",
+    "escrowAccount": {
+      "amount": 552200,
+      "minBalance": 552200
+    }
+  },
+  "pass": true
+}

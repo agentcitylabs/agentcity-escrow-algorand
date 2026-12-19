@@ -1,0 +1,138 @@
+{
+  "schema": "agentcity.work-proof.lab.v1",
+  "domainPrefix": "agentcity.work-proof.lab.v1\\n",
+  "vectors": [
+    {
+      "name": "base",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-001",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "1"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-001\",\"nonce\":\"1\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "873845551eb7a413d3b7fa85a642a2c04b45086cb3bd493e2ec3b1355390f1b5"
+    },
+    {
+      "name": "nonce-2",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-001",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "2"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-001\",\"nonce\":\"2\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "425083a77de4b4c27702f1502c7a963e06de6e38a57073c7cec1030f55f2e670"
+    },
+    {
+      "name": "other-job",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-002",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "1"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-002\",\"nonce\":\"1\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "1e9ebdec78bd58e176f468096de058dbd98c10f2d5f87df23453b05c43637463"
+    },
+    {
+      "name": "deliverable-one-byte-changed",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-001",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "07023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "1"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"07023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-001\",\"nonce\":\"1\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "796218413bce8b5b854b0501ce764989a828f8551bd89e530928b28a5874ba01"
+    },
+    {
+      "name": "unicode-job-id",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-ümlaut-日本",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "1"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-ümlaut-日本\",\"nonce\":\"1\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "d23aeb2ff52c77b872c1b80032a1e755d5a2692d404ec75e82fcd50eca4e6367"
+    },
+    {
+      "name": "large-nonce",
+      "envelope": {
+        "schema": "agentcity.work-proof.lab.v1",
+        "jobId": "lab-job-001",
+        "agentIdentity": {
+          "namespace": "lab",
+          "chainId": "0",
+          "registryAddress": "LAB-FIXTURE-REGISTRY",
+          "agentId": "LAB-FIXTURE-AGENT-1"
+        },
+        "deliverableSha256": "d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd",
+        "policySha256": "dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73",
+        "settlement": {
+          "kind": "lab-only",
+          "reference": "fixture-001"
+        },
+        "nonce": "340282366920938463463374607431768211455"
+      },
+      "canonical": "{\"agentIdentity\":{\"agentId\":\"LAB-FIXTURE-AGENT-1\",\"chainId\":\"0\",\"namespace\":\"lab\",\"registryAddress\":\"LAB-FIXTURE-REGISTRY\"},\"deliverableSha256\":\"d7023953ef69f390dfc99f46fbb98a6918f20125960abf2fb5443ded45ec59fd\",\"jobId\":\"lab-job-001\",\"nonce\":\"340282366920938463463374607431768211455\",\"policySha256\":\"dc6e62d86d7f231ac836a98799061928cb7b6a300d6f1d065fe088787a26ea73\",\"schema\":\"agentcity.work-proof.lab.v1\",\"settlement\":{\"kind\":\"lab-only\",\"reference\":\"fixture-001\"}}",
+      "digestSha256": "0916a72e9e475773bfd838c2ba266c47f6be645b91677f7c1d0b8605f75ee9f0"
+    }
+  ]
+}

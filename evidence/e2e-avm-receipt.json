@@ -1,0 +1,71 @@
+{
+  "schema": "agentcity.lab.job-receipt.v1",
+  "labOnly": true,
+  "network": {
+    "vm": "avm",
+    "genesisId": "aclab-v1",
+    "genesisHash": "DXG1OsDNPv6y2+z5hrjuvCaJGCzwdqVz6ir5Rp2fqco="
+  },
+  "order": {
+    "id": "eed3751c2bd61635463a55b271e9e24fad9fb157fd95d2d586e2b775f7168971",
+    "client": "7EMKPHBNWJIZGPDPQYQONLCDU6UZH7IHXDVSXMSTKN4MSOZK76XNX7ARTQ",
+    "payee": "GJGNFLBF5AMWOO44M7YB6JDBO23MVZHBB5ZMOCPUHYEIE2WVOU47DUZMJE",
+    "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ6BEKJ5C74",
+    "amount": "5000000",
+    "status": "Released",
+    "feeBps": "250",
+    "acceptBy": "1891689034",
+    "deliverBy": "1892293834",
+    "escrowAppId": "34694",
+    "tokenAppId": "34690"
+  },
+  "events": [
+    {
+      "step": "fund",
+      "action": "deposit",
+      "txId": "6MVIEFPPWODZEYQNRN25534NKXZ6S2SWA64FPATFMXR3CJWPLWQQ",
+      "round": "10853",
+      "feesMicroAlgos": 12000
+    },
+    {
+      "step": "accept",
+      "action": "accept",
+      "txId": "FJEZVTC3QJQXHSJJX4D7KTDL27TH6M4MGD2STY4A6BEG5NXRAW4A",
+      "round": "10854",
+      "feesMicroAlgos": 2000
+    },
+    {
+      "step": "anchor-work-proof",
+      "txId": "XYJKTEDPX4VJQ7FYHRX2MRKYAJU66SQJ2KOKUTBEYSCJJZKBPSIQ",
+      "round": "10855",
+      "appId": "34698",
+      "feesMicroAlgos": 2000
+    },
+    {
+      "step": "release",
+      "action": "release",
+      "txId": "6FE72SSRC3ENA3XTOZ2CGRQZNUVDWVKZBPXQY7UVTCSBJP2TN3SQ",
+      "round": "10856",
+      "feesMicroAlgos": 3000
+    },
+    {
+      "step": "withdraw",
+      "action": "withdraw",
+      "txId": "X34OU7FKQQAJJ3PNFKXCCHVWXWLX2HIWD7HYJRF4GHUN3567XDIQ",
+      "round": "10857",
+      "feesMicroAlgos": 5000
+    }
+  ],
+  "workProof": {
+    "schema": "agentcity.work-proof.lab.v1",
+    "digest": "fe5e3a3db2f4fc7cf9609a8c6def5a12a51d4acab3456552fe248cb8e29d3b20",
+    "anchorAppId": "34698",
+    "identityRef": "9b0b5db5b86a3859fef408002f26a5b0b7aba0f05aad3d38cc6b7f0c69f33c00",
+    "jobRef": "12e324a7536bf060c38849b70e1851f9c591f445006df58dadaf148358968f13"
+  },
+  "generatedAt": "2026-12-19T10:45:41.130Z",
+  "disclaimers": [
+    "LocalNet only: application and transaction ids are resettable and not publicly verifiable.",
+    "Synthetic job and identity fixtures; no real agent, funds or ownership claim."
+  ]
+}

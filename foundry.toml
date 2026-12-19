@@ -1,0 +1,20 @@
+# EVM reference builds. `src` is the lab's own contract; scripts/baseline-evm.sh
+# points FOUNDRY_* at each escrow build in turn.
+[profile.default]
+src = "contracts/work-proof"
+test = "tests/evm"
+out = "build/forge-out"
+cache_path = "build/forge-cache"
+libs = []
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 500
+allow_paths = ["upstream/forge-std"]
+remappings = [
+  "forge-std/=upstream/forge-std/src/",
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+]
+
+[fuzz]
+runs = 512

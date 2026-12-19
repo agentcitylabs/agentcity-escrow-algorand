@@ -1,0 +1,45 @@
+{
+  "name": "agentcity-escrow-algorand",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentCity's job escrow on the Algorand Virtual Machine, compiled from Solidity with puya-sol. LocalNet by default; public networks only with an explicit opt-in.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "link:toolchain": "sh scripts/link-toolchain.sh",
+    "doctor": "node scripts/doctor.js",
+    "baseline:evm": "sh scripts/baseline-evm.sh",
+    "compile:avm": "node scripts/compile-avm.js",
+    "localnet:start": "sh scripts/localnet/start.sh",
+    "localnet:stop": "sh scripts/localnet/stop.sh",
+    "test:avm": "node --test --test-concurrency=1 tests/avm/work-proof.test.js tests/avm/escrow.test.js tests/avm/escrow-mbr.test.js tests/avm/escrow-traces.test.js tests/avm/falcon.test.js",
+    "test:avm:c2": "ESCROW_ATTEMPT=C2-escrow-arc4-adapted node --test --test-concurrency=1 tests/avm/escrow.test.js tests/avm/escrow-mbr.test.js tests/avm/escrow-traces.test.js",
+    "test:avm:c2.1": "ESCROW_ATTEMPT=C2.1-escrow-arc4-reserve-guard node --test --test-concurrency=1 tests/avm/escrow.test.js tests/avm/escrow-mbr.test.js tests/avm/escrow-traces.test.js",
+    "test:work-proof": "node --test tests/vectors/work-proof.test.js",
+    "report": "node scripts/report.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/e2e-avm.test.js",
+    "test:all": "npm run test:work-proof && npm run test:avm:c2 && npm run test:avm:c2.1 && npm run test:avm && npm run test:avm:c3 && npm run test:e2e",
+    "smoke": "sh scripts/smoke.sh",
+    "public:localnet": "node scripts/public-net-run.js --net localnet",
+    "public:testnet": "node scripts/public-net-run.js --net testnet",
+    "public:mainnet": "AGENTCITY_MAINNET_CONFIRM=I-accept-real-funds node scripts/public-net-run.js --net mainnet",
+    "public:sweep:testnet": "node scripts/public-net-run.js --net testnet --sweep",
+    "public:sweep:mainnet": "AGENTCITY_MAINNET_CONFIRM=I-accept-real-funds node scripts/public-net-run.js --net mainnet --sweep",
+    "screenshots": "node scripts/screenshots.js --net localnet && node scripts/screenshots.js --net testnet && node scripts/screenshots.js --net mainnet --zip",
+    "new-wallet": "node scripts/new-wallet.js",
+    "set-deployer": "node scripts/set-deployer.js",
+    "test:avm:c3": "node --test --test-concurrency=1 tests/avm/repros.test.js tests/avm/oz-cost.test.js tests/avm/escrow-asa.test.js tests/avm/escrow-asa-traces.test.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.1",
+    "@scure/bip39": "2.5.0",
+    "algosdk": "3.9.0"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.1.0",
+    "playwright-core": "1.66.1"
+  }
+}

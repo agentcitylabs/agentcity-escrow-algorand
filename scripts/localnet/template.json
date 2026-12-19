@@ -1,0 +1,16 @@
+{
+  "Genesis": {
+    "NetworkName": "aclab",
+    "DevMode": true,
+    "Wallets": [
+      { "Name": "LabFaucet", "Stake": 100, "Online": true }
+    ]
+  },
+  "Nodes": [
+    {
+      "Name": "Node",
+      "IsRelay": false,
+      "Wallets": [{ "Name": "LabFaucet", "ParticipationOnly": false }]
+    }
+  ]
+}
