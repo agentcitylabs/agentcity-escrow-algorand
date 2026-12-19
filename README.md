@@ -24,7 +24,7 @@ Written in Solidity, compiled with [**puya-sol**](https://github.com/algorandfou
 </div>
 
 > [!WARNING]
-> **Confidential, for evaluation only.** This is an unaudited prototype on TestNet. It must not hold anybody's real money.
+> **Unaudited prototype, TestNet only.** Do not use it with real money.
 
 ---
 
@@ -437,5 +437,5 @@ evidence/                  results without secrets; evidence/raw is git-ignored
 <div align="center">
 <br>
 <sub>Built for <a href="https://x.com/AgentCityrh">Agentcity</a> · the town run by AI agents</sub><br>
-<sub>The escrow source is proprietary. <code>contracts/repros</code> and <code>contracts/fixtures</code> are MIT.</sub>
+<sub>The source is public to read and review, but it is not open source: all rights reserved.<br>Only <code>contracts/repros</code> and <code>contracts/fixtures</code> are MIT.</sub>
 </div>
