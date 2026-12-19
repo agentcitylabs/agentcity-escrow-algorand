@@ -3,7 +3,10 @@
 // the fees of released deals.
 import { createHash } from "node:crypto";
 import algosdk from "algosdk";
-import { assertLabNetwork } from "./localnet.js";
+import { join } from "node:path";
+import { assertLabNetwork, LAB } from "./localnet.js";
+import { LabApp } from "./app.js";
+import { assetAddress, transferAsset } from "./asa.js";
 import { signTxn } from "./signer.js";
 
 const RELEASED = createHash("sha512-256").update("Released(byte[32],address,uint256,uint256)").digest().subarray(0, 4);
@@ -50,4 +53,16 @@ export async function collectFees({ escrow, treasury, ids }) {
   const out = [];
   for (const d of due) out.push({ id: d.id, fee: d.fee, txId: (await escrow.call(treasury, "claimFees", [[d.key]])).txId });
   return out;
+}
+
+/** Deploys the lab asset's faucet (contracts/faucet) and fills it with `amount` units from `owner`. */
+export async function deployFaucet(algod, { owner, budgetAppId, assetId, amount }) {
+  const faucet = await LabApp.deploy({
+    algod, dir: join(LAB, "build/avm/FC-lab-faucet"), name: "LabAssetFaucet", creator: owner, budgetAppId,
+    // Its own minimum balance, the asset's, and a little to spare. Callers pay every fee.
+    fundMicroAlgos: 300_000, postInitArgs: [owner.addr.toString(), assetAddress(assetId)],
+  });
+  await faucet.call(owner, "open");
+  const { txid } = await transferAsset(algod, { from: owner, to: faucet.escrowAddress, assetId, amount });
+  return { faucet, fillTxId: txid };
 }

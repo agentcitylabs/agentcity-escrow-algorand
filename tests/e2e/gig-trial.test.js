@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 import algosdk from "algosdk";
 import { algodClient, assertLabNetwork, freezeClock, freshAccount, latestTimestamp, LAB } from "../../packages/adapter-algorand/localnet.js";
 import { LabApp, deployBudgetApp } from "../../packages/adapter-algorand/app.js";
-import { applyTrialRoles, collectFees, releasedDeals } from "../../packages/adapter-algorand/trial.js";
+import { applyTrialRoles, collectFees, deployFaucet, releasedDeals } from "../../packages/adapter-algorand/trial.js";
 import { assetAddress, createAsset, optInAsset, transferAsset, assetHolding } from "../../packages/adapter-algorand/asa.js";
 
 const CITY = resolve(process.env.AGENTCITY_DIR ?? join(LAB, "../agentcity"));
@@ -26,7 +26,7 @@ const UNIT = 1_000_000n;
 const BUYER = "0x" + "ab".repeat(20);
 const algod = algodClient();
 const A = (x) => x.addr.toString();
-let owner, arbiterSeed, arbiter, treasury, client, payee, escrow, assetId, cfg, server, base, now;
+let owner, arbiterSeed, arbiter, treasury, client, payee, escrow, assetId, cfg, server, base, now, faucet;
 const state = {};
 
 before(async () => {
@@ -49,6 +49,8 @@ before(async () => {
     ALGORAND_TRIAL_ARBITER_KEY: arbiterSeed.toString("hex"), ALGORAND_TRIAL_PAYEE: A(payee), ALGORAND_TRIAL_BUYERS: BUYER,
   });
   assert.deepEqual(trialProblems(cfg), []);
+  faucet = (await deployFaucet(algod, { owner, budgetAppId, assetId, amount: 250n * UNIT })).faucet;
+  cfg.faucetAppId = faucet.appId;
   // Only a test can name another network: no setting does.
   cfg.network = { ...cfg.network, ...network };
 });
@@ -209,6 +211,8 @@ test("TRIAL-04 a server that dies at any step picks up where the chain is", asyn
     await state.worker.run();
     assert.equal((await read(o.id)).status, status);
   }
+  const { amount } = await algod.accountInformation(A(arbiter)).do();
+  console.log("arbiter has", Number(amount) / 1e6, "ALGO of 1 after these orders");
   const steps = (await read(o.id)).txs.map((t) => t.step);
   assert.deepEqual(steps, ["deposit", "accepted", "released"], "each move was made once, and its link survived");
 });
@@ -268,6 +272,32 @@ test("TRIAL-09 a node of another network, or a key that is not the arbiter's, op
   const stranger = new AlgorandTrialEscrow({ ...cfg, arbiterKey: randomBytes(32).toString("hex") }, { algod });
   await algodPay(owner, stranger.arbiter, 500_000);
   await assert.rejects(stranger.check(), /arbiter is/);
+});
+
+test("TRIAL-12 the faucet: a new account gets 100 in one signature, once, until it is empty", async () => {
+  const drip = async (who, change = (g) => g) => {
+    const p = await api("/api/algorand/trial/faucet/prepare", { account: A(who) }, "nobody");
+    if (p.status !== 200) return p;
+    const trial = await api("/api/algorand/trial");
+    const txns = page.checkTrialTxns(algosdk, p.txns, { action: "faucet", account: A(who), trial, genesisHash: cfg.network.genesisHash });
+    return api("/api/algorand/trial/faucet/submit", { signed: change(txns).map((t) => Buffer.from(t.signTxn(who.sk)).toString("base64")) }, "nobody");
+  };
+  const [one, two, three, poor] = [await freshAccount(algod, 1_000_000), await freshAccount(algod, 1_000_000), await freshAccount(algod, 1_000_000), algosdk.generateAccount()];
+  const got = await drip(one);
+  assert.equal(got.status, 200, got.error);
+  assert.equal(await units(one.addr.toString()), 100n * UNIT);
+  assert.match((await drip(one)).error, /already holds 100/);
+  await assert.rejects(faucet.call(one, "claim"), (e) => e.errorName === "HoldsEnough", "the contract refuses it too");
+  assert.match((await drip(poor)).error, /TestNet ALGO first/);
+  assert.equal((await drip(two)).status, 200);
+  assert.match((await drip(three)).error, /empty/);
+  await optInAsset(algod, three, assetId);
+  await assert.rejects(faucet.call(three, "claim"), (e) => e.errorName === "Empty");
+  await assert.rejects(faucet.call(one, "withdraw", [UNIT]), (e) => e.errorName === "NotOwner");
+  await assert.rejects(faucet.call(one, "open"), (e) => e.errorName === "NotOwner");
+  const before = await units(A(owner));
+  await faucet.call(owner, "withdraw", [50n * UNIT]);
+  assert.equal((await units(A(owner))) - before, 50n * UNIT);
 });
 
 test("TRIAL-10 one order at a time, and only for the wallets named", async () => {

@@ -2,13 +2,15 @@
 // Prepares the deployed C3 escrow on TestNet for AgentCity's trial gig. TestNet
 // only. Needs the deployer's key (npm run set-deployer), which owns the escrow.
 //
-//   node scripts/c3-trial-setup.js roles --payee <address> --buyers <0x...,0x...>
+//   node scripts/c3-trial-setup.js roles --payee <address> [--buyers <0x...,0x...|*>]
 //       makes a new arbiter key (once), gives it 1 ALGO for fees, names it the
 //       escrow's arbiter and the deployer its treasury, and writes the server's
 //       settings to a private file. The key is never printed.
 //   node scripts/c3-trial-setup.js give --to <address>
 //       sends 100 AC-LAB (and 1 ALGO when the account has little) to an account
 //       that added the asset
+//   node scripts/c3-trial-setup.js faucet
+//       deploys the public AC-LAB faucet once, holding 100,000 of it
 //   node scripts/c3-trial-setup.js fees
 //       collects the fees of released deals for the treasury
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -23,7 +25,7 @@ const { algodClient, assertLabNetwork, LAB } = await import("../packages/adapter
 const { LabApp, accountAlgo } = await import("../packages/adapter-algorand/app.js");
 const { assetHolding, transferAsset } = await import("../packages/adapter-algorand/asa.js");
 const { DEPLOYER_ADDRESS, loadDeployer } = await import("../packages/adapter-algorand/deployer.js");
-const { applyTrialRoles, collectFees, releasedDeals, sendAlgo } = await import("../packages/adapter-algorand/trial.js");
+const { applyTrialRoles, collectFees, deployFaucet, releasedDeals, sendAlgo } = await import("../packages/adapter-algorand/trial.js");
 
 const fail = (message) => {
   console.error(message);
@@ -37,12 +39,14 @@ try {
 }
 const { values: opt, positionals } = parsed;
 const command = positionals[0];
-if (positionals.length !== 1 || !["roles", "give", "fees"].includes(command)) fail("usage: node scripts/c3-trial-setup.js roles --payee <address> --buyers <0x...> | give --to <address> | fees");
+if (positionals.length !== 1 || !["roles", "give", "faucet", "fees"].includes(command)) fail("usage: node scripts/c3-trial-setup.js roles --payee <address> [--buyers <0x...|*>] | give --to <address> | faucet | fees");
 const account = (value, name) => (algosdk.isValidAddress(value ?? "") ? value : fail(`${name} needs an Algorand address`));
 
 const ARTIFACT = "AgentcityProjectEscrowAvm";
 const run = JSON.parse(readFileSync(join(LAB, "evidence/public-net/c3-testnet.json"), "utf8"));
 const { assetId } = run.asset;
+const FAUCET_FILE = join(LAB, "evidence/public-net/faucet-testnet.json");
+const faucetApp = existsSync(FAUCET_FILE) ? JSON.parse(readFileSync(FAUCET_FILE, "utf8")).appId : "";
 const dir = join(LAB, "build/avm/C3-escrow-asa");
 const PRIVATE = join(homedir(), ".agentcity-algorand-lab");
 const KEY_FILE = join(PRIVATE, "trial-arbiter.key");
@@ -57,7 +61,7 @@ const save = (file, text) => {
 // Everything the person typed is checked before anything is sent.
 const payee = command === "roles" ? account(opt.payee, "--payee") : null;
 const buyers = (opt.buyers ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-if (command === "roles" && (!buyers.length || buyers.some((b) => !/^0x[0-9a-fA-F]{40}$/.test(b)))) fail("--buyers needs one or more 0x addresses, with commas between them");
+if (command === "roles" && buyers.some((b) => !/^(0x[0-9a-fA-F]{40}|\*)$/.test(b))) fail("--buyers takes 0x addresses with commas between them, or * for everybody");
 const to = command === "give" ? account(opt.to, "--to") : null;
 
 const owner = loadDeployer();
@@ -81,10 +85,11 @@ if (command === "roles") {
     ENV_FILE,
     [
       "ALGORAND_TRIAL_ENABLED=true", `ALGORAND_TRIAL_ESCROW_APP_ID=${escrow.appId}`, `ALGORAND_TRIAL_BUDGET_APP_ID=${escrow.budgetAppId}`, `ALGORAND_TRIAL_ASSET_ID=${assetId}`,
-      `ALGORAND_TRIAL_ARBITER_KEY=${key}`, `ALGORAND_TRIAL_PAYEE=${payee}`, `ALGORAND_TRIAL_BUYERS=${buyers.join(",")}`, "ALGORAND_TRIAL_PRICE=10", "ALGORAND_TRIAL_AGENT_ID=", "ALGORAND_TRIAL_ALGOD_URL=", "",
+      `ALGORAND_TRIAL_ARBITER_KEY=${key}`, `ALGORAND_TRIAL_PAYEE=${payee}`, `ALGORAND_TRIAL_BUYERS=${buyers.join(",")}`, "ALGORAND_TRIAL_PRICE=10", "ALGORAND_TRIAL_PER_DAY=20", `ALGORAND_TRIAL_FAUCET_APP_ID=${faucetApp}`, "ALGORAND_TRIAL_AGENT_ID=", "ALGORAND_TRIAL_ALGOD_URL=", "",
     ].join("\n"),
   );
   console.log(`\nThe server's settings are in ${ENV_FILE}\nThey hold the arbiter's key: copy them into the server's .env, and nowhere else.`);
+  if (!buyers.length) console.log("ALGORAND_TRIAL_BUYERS is empty: fill in the 0x wallet that signs in, or the trial stays off.");
 } else if (command === "give") {
   const { amount } = await accountAlgo(algod, to);
   if (amount < 1_500_000n) console.log(`1 ALGO      ${link(await sendAlgo(algod, { from: owner, to, microAlgos: 1_000_000 }))}`);
@@ -93,6 +98,12 @@ if (command === "roles") {
     process.exit(2);
   }
   console.log(`100 AC-LAB  ${link((await transferAsset(algod, { from: owner, to, assetId, amount: 100_000_000n })).txid)}`);
+} else if (command === "faucet") {
+  if (faucetApp) fail(`The faucet is already deployed: application ${faucetApp}`);
+  const { faucet, fillTxId } = await deployFaucet(algod, { owner, budgetAppId: escrow.budgetAppId, assetId, amount: 100_000_000_000n });
+  const record = { network: "testnet-v1.0", generatedAt: new Date().toISOString(), appId: faucet.appId, address: faucet.escrowAddress, assetId, filled: "100000 AC-LAB", createTxId: faucet.deployment.createTxId, fillTxId, explorer: `https://lora.algokit.io/testnet/application/${faucet.appId}` };
+  writeFileSync(FAUCET_FILE, JSON.stringify(record, null, 2) + "\n");
+  console.log(`faucet     ${record.explorer}\nfilled     ${link(fillTxId)}`);
 } else {
   const found = [];
   let next = "";

@@ -519,6 +519,32 @@
       ],
       "rawEvidence": "evidence/raw/compile/C3-escrow-asa.json",
       "timestamp": "2026-12-19T11:13:20.329Z"
+    },
+    "FC-lab-faucet": {
+      "track": "FAUCET",
+      "description": "TestNet faucet for the lab asset (contracts/faucet), default ARC-4 profile, no divergence flags",
+      "command": "upstream/puya-sol/build/puya-sol --source contracts/faucet/LabAssetFaucet.sol --import-path contracts --output-dir build/avm/FC-lab-faucet --puya-path scripts/puya-backend.sh",
+      "status": "COMPILED",
+      "expected": "COMPILED",
+      "exitCode": 0,
+      "durationMs": 1786,
+      "programs": [
+        {
+          "path": "build/avm/FC-lab-faucet/LabAssetFaucet.approval.bin",
+          "bytes": 970,
+          "sha256": "c2fe5ae5e960c6b8f13fb861ef49ae435c0c8024d7ac51397b7d838e4d283093"
+        },
+        {
+          "path": "build/avm/FC-lab-faucet/LabAssetFaucet.clear.bin",
+          "bytes": 4,
+          "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+        }
+      ],
+      "arc56": [
+        "build/avm/FC-lab-faucet/LabAssetFaucet.arc56.json"
+      ],
+      "rawEvidence": "evidence/raw/compile/FC-lab-faucet.json",
+      "timestamp": "2026-12-19T16:56:54.487Z"
     }
   }
 }

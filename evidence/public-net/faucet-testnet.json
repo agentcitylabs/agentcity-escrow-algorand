@@ -1,0 +1,11 @@
+{
+  "network": "testnet-v1.0",
+  "generatedAt": "2026-12-19T17:00:08.443Z",
+  "appId": 781722953,
+  "address": "OKMAIDVJM27APPPE5FZUARBJABLW2AQHF3RZX35W4BYZHTIQZNA6UMZWMQ",
+  "assetId": 781713918,
+  "filled": "100000 AC-LAB",
+  "createTxId": "SSRU7H2QXVJB6TQZDV2HFAM6U4WF4B5PTOXBV2WEHZCWP7UC5FHA",
+  "fillTxId": "W4FBBMZZG4K23FENRM7IBODGDP7KP245KVUOXY2PV7SKAGLKT6IQ",
+  "explorer": "https://lora.algokit.io/testnet/application/781722953"
+}

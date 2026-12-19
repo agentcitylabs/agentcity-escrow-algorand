@@ -124,6 +124,11 @@ const ATTEMPTS = {
       "--allow-divergence", "msg-value-units",
     ],
   },
+  "FC-lab-faucet": {
+    track: "FAUCET",
+    description: "TestNet faucet for the lab asset (contracts/faucet), default ARC-4 profile, no divergence flags",
+    args: ["--source", join(LAB, "contracts/faucet/LabAssetFaucet.sol"), "--import-path", join(LAB, "contracts")],
+  },
   "FX-lab-tokens-arc4": {
     track: "FIXTURE",
     description: "Lab ERC-20 fixtures (OpenZeppelin v5.1.0 ERC20), default ARC-4 profile",
