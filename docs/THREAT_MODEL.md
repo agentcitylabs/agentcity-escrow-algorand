@@ -240,7 +240,8 @@ stays with the escrow.
 | A3 | Info | A payee who has not opted in cannot collect | Only their own claim fails; they opt in and try again (ASA-06) |
 | A4 | Info | After `close`, the same client can open a new deal under the same id | By design; a server must key on id and transaction (RULES.md) |
 
-C3 has not been reviewed by anyone outside this project, and has run on LocalNet only.
+C3 has not been reviewed by anyone outside this project. It has run on LocalNet and once
+on TestNet, with a synthetic asset.
 
 ## Residual risks not covered
 

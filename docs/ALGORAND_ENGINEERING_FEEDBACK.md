@@ -14,7 +14,8 @@ arm64. The contract is a job escrow using OpenZeppelin 5.1.0 `Ownable2Step`,
   and it ran on TestNet: app `781709922`, 15 of 15 checks
   ([PUBLIC_NETWORKS.md](PUBLIC_NETWORKS.md)).
 - A second, AVM-only build (C3) holds ASAs through `libs/AVM.sol`. It passes its
-  tests on LocalNet, at less than half the deposit fee of the `SafeERC20` build.
+  tests on LocalNet and ran on TestNet: app `781713905`, 19 of 19 checks. A token deposit costs
+  less than half the fees it does in the `SafeERC20` build.
 - Most useful to us next: ASA-backed ERC-20, then a replacement for `SafeERC20`.
 
 ## 1. `Ownable2Step` and `Pausable` cannot be combined, in either order

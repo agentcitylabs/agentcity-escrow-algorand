@@ -117,7 +117,7 @@ and has no owner actions; the arbiter is a hot key; the token is trusted for
 
 ## Since this report
 
-C3 was built and passes its tests on LocalNet (C3_ASA_DESIGN.md), the public repros
+C3 was built, passes its tests on LocalNet and ran on TestNet (C3_ASA_DESIGN.md), the public repros
 and OpenZeppelin costs were added, and the project moved out of the `agentcity`
 repository. An earlier draft of our feedback said ARC-56 `sourceInfo` misses error
 pcs. That was wrong: it lists every one in all our builds

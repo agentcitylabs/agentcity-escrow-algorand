@@ -7,6 +7,7 @@
 //   node scripts/screenshots.js --net localnet          LocalNet has no public explorer:
 //                                                       the run's own evidence page and
 //                                                       terminal logs are captured instead
+//   add --c3 for the C3 (ASA) run in evidence/public-net/c3-testnet.json instead
 //   add --zip to also pack evidence/screenshots/ into a zip (default ~/Downloads)
 //
 // Each image carries a caption bar naming the network, the step and its id, so
@@ -23,24 +24,26 @@ const LAB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const NET = argv[argv.indexOf("--net") + 1];
 const ZIP = argv.includes("--zip");
-const ZIP_TO = process.env.SCREENSHOT_ZIP ?? join(homedir(), "Downloads", "agentcity-algorand-screenshots.zip");
+const C3 = argv.includes("--c3");
+const RUN = C3 ? `c3-${NET}` : NET;
+const ZIP_TO = process.env.SCREENSHOT_ZIP ?? join(homedir(), "Downloads", C3 ? "agentcity-algorand-c3-screenshots.zip" : "agentcity-algorand-screenshots.zip");
 if (!["localnet", "testnet", "mainnet"].includes(NET)) {
   console.error("usage: node scripts/screenshots.js --net localnet|testnet|mainnet [--zip]");
   process.exit(64);
 }
-const OUT = join(LAB, "evidence/screenshots", NET);
+const OUT = join(LAB, "evidence/screenshots", RUN);
 const LABEL = { localnet: "LocalNet (DevMode, private)", testnet: "Algorand TestNet", mainnet: "Algorand MainNet" }[NET];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 async function caption(page, title, detail) {
   await page.evaluate(
-    ([t, d, net]) => {
+    ([t, d, net, build]) => {
       const bar = document.createElement("div");
       bar.setAttribute("style", "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#0b1f2a;color:#fff;font:600 15px/1.4 ui-monospace,Menlo,monospace;padding:10px 18px;display:flex;gap:18px;align-items:center;box-shadow:0 -2px 8px rgba(0,0,0,.25)");
-      bar.innerHTML = `<span style="background:#2dd4bf;color:#0b1f2a;padding:2px 8px;border-radius:4px">${net}</span><span>${t}</span><span style="opacity:.7;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d}</span><span style="margin-left:auto;opacity:.6;font-weight:400">AgentCity Algorand lab · escrow C2.2 via puya-sol</span>`;
+      bar.innerHTML = `<span style="background:#2dd4bf;color:#0b1f2a;padding:2px 8px;border-radius:4px">${net}</span><span>${t}</span><span style="opacity:.7;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d}</span><span style="margin-left:auto;opacity:.6;font-weight:400">AgentCity Algorand lab · escrow ${build} via puya-sol</span>`;
       document.body.appendChild(bar);
     },
-    [esc(title), esc(detail), esc(LABEL)],
+    [esc(title), esc(detail), esc(LABEL), C3 ? "C3 (ASA)" : "C2.2"],
   );
 }
 
@@ -107,7 +110,7 @@ for (const f of readdirSync(OUT)) if (f.endsWith(".png")) rmSync(join(OUT, f));
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const shots = [];
-const runFile = join(LAB, "evidence/public-net", `${NET}.json`);
+const runFile = join(LAB, "evidence/public-net", `${RUN}.json`);
 const run = existsSync(runFile) ? JSON.parse(readFileSync(runFile, "utf8")) : null;
 const tmp = join(LAB, "evidence/raw/screenshot-pages");
 mkdirSync(tmp, { recursive: true });
@@ -146,6 +149,15 @@ if (NET === "localnet") {
     shots.push({ file: out, title, detail: file, url: null });
     console.log(`  ${out}`);
   }
+} else if (run && C3) {
+  const ex = (kind, id) => `https://lora.algokit.io/${NET}/${kind}/${id}`;
+  const { escrow } = run.apps;
+  shots.push(await shot(page, name("escrow-app"), ex("application", escrow.appId), "Escrow C3 application", `app ${escrow.appId}`));
+  shots.push(await shot(page, name("escrow-account"), ex("account", escrow.address), "Escrow C3 account", escrow.address));
+  shots.push(await shot(page, name("asset"), ex("asset", run.asset.assetId), "Synthetic asset AC-LAB", `asset ${run.asset.assetId}`));
+  for (const e of run.events.filter((x) => x.txId && /^(deploy|list|job)/.test(x.step))) {
+    shots.push(await shot(page, name(`tx-${e.step}`), ex("transaction", e.txId), `Transaction: ${e.step}`, e.txId));
+  }
 } else if (run) {
   const ex = (kind, id) => `https://lora.algokit.io/${NET}/${kind}/${id}`;
   const a = run.apps;
@@ -172,7 +184,7 @@ const ok = shots.filter((s) => s.file);
 const index = [
   `# Screenshots: ${LABEL}`,
   "",
-  run ? `Run of ${run.generatedAt}, ${run.pass ? "PASS" : "FAIL"} ${run.checks.filter((c) => c.ok).length}/${run.checks.length}. Source: \`evidence/public-net/${NET}.json\`.` : "",
+  run ? `Run of ${run.generatedAt}, ${run.pass ? "PASS" : "FAIL"} ${run.checks.filter((c) => c.ok).length}/${run.checks.length}. Source: \`evidence/public-net/${RUN}.json\`.` : "",
   "",
   "| File | What it shows | Id | Live page |",
   "|---|---|---|---|",
@@ -180,12 +192,12 @@ const index = [
   "",
 ].join("\n");
 writeFileSync(join(OUT, "INDEX.md"), index);
-console.log(`${ok.length}/${shots.length} screenshots in evidence/screenshots/${NET}/`);
+console.log(`${ok.length}/${shots.length} screenshots in evidence/screenshots/${RUN}/`);
 
 if (ZIP) {
   mkdirSync(dirname(ZIP_TO), { recursive: true });
   rmSync(ZIP_TO, { force: true });
-  execFileSync("zip", ["-qr", ZIP_TO, "."], { cwd: join(LAB, "evidence/screenshots") });
+  execFileSync("zip", ["-qr", ZIP_TO, "."], { cwd: C3 ? OUT : join(LAB, "evidence/screenshots") });
   console.log(`zip       ${ZIP_TO}`);
 }
 process.exit(ok.length === shots.length ? 0 : 1);

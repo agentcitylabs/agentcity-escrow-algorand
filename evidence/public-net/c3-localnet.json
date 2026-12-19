@@ -1,0 +1,341 @@
+{
+  "network": {
+    "genesisId": "aclab-v1",
+    "genesisHash": "DXG1OsDNPv6y2+z5hrjuvCaJGCzwdqVz6ir5Rp2fqco=",
+    "name": "localnet",
+    "algod": "127.0.0.1:4001 (DevMode)"
+  },
+  "generatedAt": "2026-12-19T11:13:28.545Z",
+  "escrowBuild": "C3-escrow-asa",
+  "apps": {
+    "budget": {
+      "appId": 35116,
+      "explorer": null
+    },
+    "escrow": {
+      "appId": 35117,
+      "address": "YETNJ5BEQUDAFDIIALMA33BSEOTZ2S6FGOKEVH6N5HXLX3U6WPH3T46RRA",
+      "explorer": null
+    }
+  },
+  "asset": {
+    "assetId": 35121,
+    "unit": "AC-LAB",
+    "decimals": 6,
+    "explorer": null
+  },
+  "accounts": {
+    "deployer": {
+      "address": "SVDYC2UA4KVTE4LTGEWOXT76OMJ5MLHKZTRIIOSBCZ5U6YRHDBNQAGDYT4",
+      "explorer": null
+    },
+    "arbiter": {
+      "address": "SDIZNBSVDQ4G4X6RYCVE5WMSYFCNHGGQ26HOUFZI4M4R3PT3UCEVPSM2VY",
+      "explorer": null
+    },
+    "treasury": {
+      "address": "UPP5LWD7G3BB3HZMXN2LJRSLLEIVD77T5SC2J6LGARA3RVOU54ODKYVIM4",
+      "explorer": null
+    },
+    "client": {
+      "address": "DI4IA277MEJDJPKVOSJOOUV7KCTJGOYCMQCEMNTRGH5DNRCEUIUQ2UYJ4E",
+      "explorer": null
+    },
+    "payee": {
+      "address": "ZN6NKF4TAKXWOB4LVPES7KLZXPYFMXDRNKNRB63L6SC5HCEIX77MDXLJP4",
+      "explorer": null
+    }
+  },
+  "events": [
+    {
+      "step": "fund-arbiter",
+      "txId": "4WIVWBSMOHRMJUGUA37SKX6GKBMVB4XBQ6TRPXRZPT3OFGGGFAVA",
+      "microAlgos": 250000,
+      "explorer": null
+    },
+    {
+      "step": "fund-treasury",
+      "txId": "F4YGSGPXOT57KBBITPTJCENLNCLEK4LHFHOVWCLQ2CX43MQUWCVQ",
+      "microAlgos": 300000,
+      "explorer": null
+    },
+    {
+      "step": "fund-client",
+      "txId": "4DHBXXBZHPBO65MLK3AIAY7FGVSGLPOG5VEDH5KXBLGX26CNOKWA",
+      "microAlgos": 900000,
+      "explorer": null
+    },
+    {
+      "step": "fund-payee",
+      "txId": "VAUG5DOXYIQQRWXHWVSOUYKCDUOLYV36GKGMH5TOHMJIS7BDE4PA",
+      "microAlgos": 300000,
+      "explorer": null
+    },
+    {
+      "step": "deploy-escrow-c3",
+      "appId": 35117,
+      "txId": "J2O3UGJ26VNX4UYSEFXXXC3Z4COJWCBX3JKQXXDYHZQAZULA7JLA",
+      "approvalBytes": 5906,
+      "explorer": null
+    },
+    {
+      "step": "create-asset",
+      "assetId": 35121
+    },
+    {
+      "step": "opt-in-client",
+      "txId": "JPXCG2TW5AQLFBEUZWBZQXW2GKVMF76LAAGTQ7RM3TXTO7G5X3YA",
+      "explorer": null
+    },
+    {
+      "step": "opt-in-payee",
+      "txId": "XCMGJU7AXUONHRMBPKZIRVVQLOTIXNUOCYW6Y7I27DHHMFVRQQFA",
+      "explorer": null
+    },
+    {
+      "step": "opt-in-treasury",
+      "txId": "VKHEGXOF4YE4H2FZGWHCVQTPQ63S35DHCS7ACCBXZSL5TSQHOWJA",
+      "explorer": null
+    },
+    {
+      "step": "give-client-200",
+      "txId": "PHU6AWZCGROJSZIXW52D36XD5427STDVV7N5OZKSP7UDGD7HCDJQ",
+      "explorer": null
+    },
+    {
+      "step": "list-asset",
+      "txId": "GZBKCKQEGPKIFDZTABM6KNHEE4WZDNUUYHBW6V2Y6RPFQLNXGOXA",
+      "paidMicroAlgos": 128500,
+      "explorer": null
+    },
+    {
+      "step": "empty-the-reserve",
+      "txId": "NA73LI7DMSTE54ZGPHIVGJHEWYPTLV7N4V5WHZJYKLPEB2EXZJYQ",
+      "explorer": null
+    },
+    {
+      "step": "jobA-deposit",
+      "txId": "VM4I5NNFXC6ZUFWOHJBUTLFXKCXSBZDR4ORRVWMTVK4EE5SWV2MA",
+      "round": 11058,
+      "feesMicroAlgos": 5000,
+      "storageMicroAlgos": 159400,
+      "dealId": "052b875ff4165d79dd1030c5e6b4d1894630407657d8cad84a506ef49a863c2e",
+      "explorer": null
+    },
+    {
+      "step": "jobA-accept",
+      "txId": "YYU24WN67JCPNYK27PAORWUPWRPFBKSKYUCWLXHVVHHHDK7QAHNQ",
+      "round": 11059,
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-release",
+      "txId": "XL2W2FIVBWTWQZG4X22ZU44IU632OV54HH7YBOMIKINBWB7QVIYA",
+      "round": 11060,
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-payee-claim",
+      "txId": "OFOYNBURDPYKNTFENAANEITAQ43MLLFRMH2UDPT4HKUR4ECCBIYQ",
+      "round": 11061,
+      "feesMicroAlgos": 4000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-treasury-claim",
+      "txId": "BCOKDAXHN6CXON7F36BA6SFHTJF7SQUS32XPNMDKW4KVEX3DK2PQ",
+      "round": 11062,
+      "feesMicroAlgos": 4000,
+      "explorer": null
+    },
+    {
+      "step": "jobB-deposit",
+      "txId": "OVXVER2YVFKXM7ISSE3N4CVJR4RQCMU57A45J3BYSZZPCS3K7V5A",
+      "round": 11063,
+      "feesMicroAlgos": 5000,
+      "storageMicroAlgos": 159400,
+      "dealId": "ca9a2eb12b825d7c94a75b6a68f6c6ae7ebde32c40590bf1cc47c5915c892c3e",
+      "explorer": null
+    },
+    {
+      "step": "jobB-refund",
+      "txId": "2M377RAOJDCTFDTOS6JQTJSBDZ7OBVWQFP7YDZU3OPNQL26X3V6Q",
+      "round": 11064,
+      "feesMicroAlgos": 2000,
+      "explorer": null
+    },
+    {
+      "step": "jobB-client-claim",
+      "txId": "ODBOYFE4HCYX55TCARC522NHRPDR2MQ42JDWTC6XEZZW567WOO4A",
+      "round": 11065,
+      "feesMicroAlgos": 4000,
+      "explorer": null
+    },
+    {
+      "step": "jobA-close",
+      "txId": "D2OWROWSJ5EDTCDOLMEP72CVHEDOT3OIE5D43NP7T77KN7BLW5WQ",
+      "round": 11066,
+      "feesMicroAlgos": 3000,
+      "explorer": null,
+      "storageRefundMicroAlgos": 130900
+    },
+    {
+      "step": "jobB-close",
+      "txId": "7BU7PWE24QLBSGY6Z633YMSEJ4SF4BVQMSJFMNK4PHIFWKC35KZQ",
+      "round": 11067,
+      "feesMicroAlgos": 3000,
+      "explorer": null,
+      "storageRefundMicroAlgos": 130900
+    },
+    {
+      "step": "close-arbiter",
+      "txId": "DUBQF3YWNNJJ6WCLKF25Y3DW6XIHMPW6GRESFBA63MJ7VYCMIPZA",
+      "explorer": null
+    },
+    {
+      "step": "close-treasury",
+      "txId": "JYZCWLOWTEAGXST4ZABXSQGA32FG5W3Z6QAXEDOKOAY4DCWHJKRQ",
+      "explorer": null
+    },
+    {
+      "step": "close-client",
+      "txId": "NP4LO66QZJJNJLGBN3TBOYENM3TQ5YVPYJJ6OJMSZ5VTADXEGEWA",
+      "explorer": null
+    },
+    {
+      "step": "close-payee",
+      "txId": "LV7NHMZFN2POEJQ625UM2AT4Q5JFWIDGJE6D6A5L73L7SYX3LQ5Q",
+      "explorer": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "jobA: the escrow holds the client's 100 AC-LAB",
+      "ok": true,
+      "expected": "100000000",
+      "observed": "100000000"
+    },
+    {
+      "name": "jobA: the client has 100 left",
+      "ok": true,
+      "expected": "100000000",
+      "observed": "100000000"
+    },
+    {
+      "name": "cheat: the payee collects before the release",
+      "ok": true,
+      "expected": "NothingToWithdraw",
+      "observed": "NothingToWithdraw",
+      "refusal": true
+    },
+    {
+      "name": "cheat: the payee releases the money to itself",
+      "ok": true,
+      "expected": "NotAllowed",
+      "observed": "NotAllowed",
+      "refusal": true
+    },
+    {
+      "name": "jobA: the deal is Released",
+      "ok": true,
+      "expected": "3",
+      "observed": "3"
+    },
+    {
+      "name": "cheat: somebody else collects the payee's money",
+      "ok": true,
+      "expected": "NotAllowed",
+      "observed": "NotAllowed",
+      "refusal": true
+    },
+    {
+      "name": "jobA: the payee received 97.5 AC-LAB",
+      "ok": true,
+      "expected": "97500000",
+      "observed": "97500000"
+    },
+    {
+      "name": "cheat: the payee collects twice",
+      "ok": true,
+      "expected": "NothingToWithdraw",
+      "observed": "NothingToWithdraw",
+      "refusal": true
+    },
+    {
+      "name": "jobA: the treasury received 2.5 AC-LAB",
+      "ok": true,
+      "expected": "2500000",
+      "observed": "2500000"
+    },
+    {
+      "name": "jobB: the deal is Refunded",
+      "ok": true,
+      "expected": "4",
+      "observed": "4"
+    },
+    {
+      "name": "jobB: the client has all 40 back",
+      "ok": true,
+      "expected": "100000000",
+      "observed": "100000000"
+    },
+    {
+      "name": "jobA: the deal record is gone",
+      "ok": true,
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "name": "jobA: the client got storage back",
+      "ok": true,
+      "expected": "more than 0, at most 159400",
+      "observed": "130900"
+    },
+    {
+      "name": "jobB: the deal record is gone",
+      "ok": true,
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "name": "jobB: the client got storage back",
+      "ok": true,
+      "expected": "more than 0, at most 159400",
+      "observed": "130900"
+    },
+    {
+      "name": "cheat: a deposit without the asset transfer",
+      "ok": true,
+      "expected": "BadAssetTransfer",
+      "observed": "BadAssetTransfer",
+      "refusal": true
+    },
+    {
+      "name": "cheat: a deposit one unit short",
+      "ok": true,
+      "expected": "BadAssetTransfer",
+      "observed": "BadAssetTransfer",
+      "refusal": true
+    },
+    {
+      "name": "the escrow owes nothing",
+      "ok": true,
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "name": "the escrow holds nothing",
+      "ok": true,
+      "expected": "0",
+      "observed": "0"
+    }
+  ],
+  "cost": {
+    "deployerStartMicroAlgos": 20000000,
+    "deployerEndMicroAlgos": 19509200,
+    "spentMicroAlgos": 490800
+  },
+  "pass": true
+}

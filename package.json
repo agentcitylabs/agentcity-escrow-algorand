@@ -31,7 +31,9 @@
     "screenshots": "node scripts/screenshots.js --net localnet && node scripts/screenshots.js --net testnet && node scripts/screenshots.js --net mainnet --zip",
     "new-wallet": "node scripts/new-wallet.js",
     "set-deployer": "node scripts/set-deployer.js",
-    "test:avm:c3": "node --test --test-concurrency=1 tests/avm/repros.test.js tests/avm/oz-cost.test.js tests/avm/escrow-asa.test.js tests/avm/escrow-asa-traces.test.js"
+    "test:avm:c3": "node --test --test-concurrency=1 tests/avm/repros.test.js tests/avm/oz-cost.test.js tests/avm/escrow-asa.test.js tests/avm/escrow-asa-traces.test.js",
+    "c3:localnet": "node scripts/c3-public-run.js --net localnet",
+    "c3:testnet": "node scripts/c3-public-run.js --net testnet"
   },
   "dependencies": {
     "@noble/curves": "2.5.1",

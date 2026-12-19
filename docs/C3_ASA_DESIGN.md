@@ -1,6 +1,7 @@
 # C3 design — an AVM-native escrow with an ASA payment track
 
-Status: **prototype, LocalNet only, not audited.** Built in `contracts/escrow/c3/`
+Status: **prototype, not audited.** Ran on TestNet on 2026-12-19, 19/19 checks
+([PUBLIC_NETWORKS.md](PUBLIC_NETWORKS.md)). Built in `contracts/escrow/c3/`
 and tested by `tests/avm/escrow-asa.test.js` and `escrow-asa-traces.test.js`.
 
 What changed from the first design while building it:
@@ -177,6 +178,6 @@ re-entrancy cases do not apply: an ASA has none of the three.
 5. **Reused references.** After `close`, the client can open a new deal under the same
    id. A server must not treat an id as used once and for all ([RULES.md](RULES.md)).
 
-## Before TestNet
+## Before real users
 
-The owner's approval, and a decision on the server changes in [RULES.md](RULES.md).
+An audit, and a decision on the server changes in [RULES.md](RULES.md).

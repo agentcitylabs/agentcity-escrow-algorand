@@ -501,7 +501,7 @@
       "status": "COMPILED",
       "expected": "COMPILED",
       "exitCode": 0,
-      "durationMs": 3167,
+      "durationMs": 3595,
       "programs": [
         {
           "path": "build/avm/C3-escrow-asa/AgentcityProjectEscrowAvm.approval.bin",
@@ -518,7 +518,7 @@
         "build/avm/C3-escrow-asa/AgentcityProjectEscrowAvm.arc56.json"
       ],
       "rawEvidence": "evidence/raw/compile/C3-escrow-asa.json",
-      "timestamp": "2026-12-19T10:45:58.479Z"
+      "timestamp": "2026-12-19T11:13:20.329Z"
     }
   }
 }

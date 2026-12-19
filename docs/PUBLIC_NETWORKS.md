@@ -1,10 +1,11 @@
-# Public networks: the C2.2 escrow on TestNet and MainNet
+# Public networks: the C2.2 and C3 escrows
 
 The lab is LocalNet by default. This document covers its one exception: a single
 scripted lab job, run against the real Algorand networks, with the C2.2 escrow
 (depositor-funded storage) compiled by puya-sol.
 
-Status: LocalNet and TestNet pass, 15/15 checks each. MainNet has not run. The
+Status: C2.2 passes on LocalNet and TestNet, 15/15 checks each. C3 passes on both, 19/19
+(its own section below). MainNet has not run. The
 sections below are filled in only from runs that actually happened. Each records its own
 evidence file; nothing in them is projected.
 
@@ -130,6 +131,47 @@ on 2026-12-18.
 | jobC-token-release | [SZAEGKRNOE3OCPXZ7TRBCUK5F6KHVM6W7TIKM53WVNYSMGQCSZFQ](https://lora.algokit.io/testnet/transaction/SZAEGKRNOE3OCPXZ7TRBCUK5F6KHVM6W7TIKM53WVNYSMGQCSZFQ) |
 | jobC-token-payee-withdraw | [DPPDPAOQYV2FE2IPLBYNETOXRDFOGBQTCSYNBZLJF3YPMTFMFGVQ](https://lora.algokit.io/testnet/transaction/DPPDPAOQYV2FE2IPLBYNETOXRDFOGBQTCSYNBZLJF3YPMTFMFGVQ) |
 | jobC-token-treasury-withdraw | [VNDVPJKAIMBVRAL37PRRID4RLGEFVJRJWROUSMOKJTUCGBMWVAIQ](https://lora.algokit.io/testnet/transaction/VNDVPJKAIMBVRAL37PRRID4RLGEFVJRJWROUSMOKJTUCGBMWVAIQ) |
+
+## TestNet: the C3 escrow with an ASA
+
+`scripts/c3-public-run.js`, `evidence/public-net/c3-testnet.json`, run completed
+2026-12-19T11:16:32.234Z. The owner approved this run on 2026-12-19.
+
+- **Result:** PASS, 19/19 checks, on the first attempt. Cost: 0.4908 TestNet ALGO.
+- **Escrow C3:** [781713905](https://lora.algokit.io/testnet/application/781713905). The program on chain is byte for byte
+  the one this project builds (5,906 bytes).
+- **Asset:** [781713918](https://lora.algokit.io/testnet/asset/781713918), a synthetic AC-LAB with 6 decimals and no freeze
+  or clawback account. It stands in for a stablecoin; no real one was used.
+- **No float:** the escrow's reserve was emptied before the first job, and every
+  settlement still worked. C2.2 needed 1 ALGO of float for the same.
+
+| Step | Transaction |
+|---|---|
+| Client deposits 100 AC-LAB | [HX5NSP5TKBI2…](https://lora.algokit.io/testnet/transaction/HX5NSP5TKBI2CHIOQFTT42ZGG6IAWJZXDNGCYMCQIH74JL256J5Q) |
+| Arbiter accepts | [WUKZA73ZCT6H…](https://lora.algokit.io/testnet/transaction/WUKZA73ZCT6H5PKCTNOC55YJOLEPTXKARARSMNEI5QYTE4OB6H5Q) |
+| Arbiter releases | [3JUDX57IYX3U…](https://lora.algokit.io/testnet/transaction/3JUDX57IYX3UPRHA6ZEQUCVJLIDPGHMFMWWH5QOQZ6YYHLG2HZDQ) |
+| Payee collects 97.5 | [CNFZ6PSFVL2K…](https://lora.algokit.io/testnet/transaction/CNFZ6PSFVL2KWYQAML4EDP5QU5SBO5YWTV5URO5WDJRPZ5B3ZUYQ) |
+| Treasury collects 2.5 | [GP3IB5PCLDYJ…](https://lora.algokit.io/testnet/transaction/GP3IB5PCLDYJ3FZJOMKTOWFRFVD7436SREVHLLUU3BPDKDOV6RBQ) |
+| Client closes the deal, storage returned | [RDXWORTCWYNN…](https://lora.algokit.io/testnet/transaction/RDXWORTCWYNN6C6A62IG7HTS5MB5PV6II3NJNG34GL5DEI4LLMFQ) |
+| Client deposits 40 AC-LAB | [YP5XLBN7CLZW…](https://lora.algokit.io/testnet/transaction/YP5XLBN7CLZW76X7VCIDRNGHQHOLHRU6BRBICCFOO672DXVCFMUQ) |
+| Arbiter refunds | [WSYWTZHHHFCP…](https://lora.algokit.io/testnet/transaction/WSYWTZHHHFCPRVLDZNCS3YY3LHKEHU5RRGGTFLO6MJTMRLEZEWUA) |
+| Client collects 40 | [7OMXML2AT6LB…](https://lora.algokit.io/testnet/transaction/7OMXML2AT6LB4UMCPYY54LEKQS7XT55ASMIICBXG7UIBZLNBV6KQ) |
+| Client closes the deal, storage returned | [ZNDCJ2SXYKDT…](https://lora.algokit.io/testnet/transaction/ZNDCJ2SXYKDTHK2A7ZPZOQ6QMS3FOXGIKVW6HKKA6N3YCBMQ7T6A) |
+
+Attempts to cheat. A refused call never reaches a block, so the evidence is the error:
+
+| Attempt | Refused with |
+|---|---|
+| the payee collects before the release | `NothingToWithdraw` |
+| the payee releases the money to itself | `NotAllowed` |
+| somebody else collects the payee's money | `NotAllowed` |
+| the payee collects twice | `NothingToWithdraw` |
+| a deposit without the asset transfer | `BadAssetTransfer` |
+| a deposit one unit short | `BadAssetTransfer` |
+
+The client, payee, arbiter and treasury are all accounts of the script. It shows that the contract
+works on a public network. It does not show that it is safe for real funds: C3 has
+not been audited. `c3-public-run.js` has no MainNet mode.
 
 ## MainNet
 

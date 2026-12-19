@@ -17,7 +17,7 @@ Nothing here is audited, and nothing here should hold real users' funds.
 | `c2` | storage reordered so no address shares a slot | compiles |
 | `c2.1` | + a check that storage costs never eat escrowed microAlgos | compiles |
 | `c2.2` | + the depositor pays for their deal's storage | ran on TestNet, 15/15 checks |
-| `c3` | AVM-only: holds ASAs, settles without creating storage | **prototype, LocalNet only** |
+| `c3` | AVM-only: holds ASAs, settles without creating storage | **prototype**, ran on TestNet, 19/19 checks |
 
 `original` to `c2.2` still build with solc and pass the same Foundry tests. C3
 needs `libs/AVM.sol` and has no EVM build.
@@ -71,7 +71,8 @@ Another random trace: `TRACE_SEED=7 TRACE_STEPS=200 node --test tests/avm/escrow
 
 Writes go to a private LocalNet only. A public network must be named twice, in
 `AGENTCITY_ALGORAND_NET` and `AGENTCITY_ALGORAND_PUBLIC_OK`
-([docs/PUBLIC_NETWORKS.md](docs/PUBLIC_NETWORKS.md)). Those scripts deploy C2.2, never C3.
+([docs/PUBLIC_NETWORKS.md](docs/PUBLIC_NETWORKS.md)). C3 has its own script, `npm run c3:testnet`,
+which cannot run on MainNet.
 
 ## Layout
 
