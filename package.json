@@ -35,7 +35,9 @@
     "c3:localnet": "node scripts/c3-public-run.js --net localnet",
     "c3:testnet": "node scripts/c3-public-run.js --net testnet",
     "trial:setup": "node scripts/c3-trial-setup.js",
-    "test:trial": "node --test --test-concurrency=1 tests/e2e/gig-trial.test.js"
+    "test:trial": "node --test --test-concurrency=1 tests/e2e/gig-trial.test.js",
+    "mainnet:setup": "AGENTCITY_MAINNET_CONFIRM=I-accept-real-funds node scripts/c3-mainnet-setup.js deploy",
+    "mainnet:fees": "AGENTCITY_MAINNET_CONFIRM=I-accept-real-funds node scripts/c3-mainnet-setup.js fees"
   },
   "dependencies": {
     "@noble/curves": "2.5.1",

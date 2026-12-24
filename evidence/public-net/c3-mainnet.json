@@ -1,0 +1,47 @@
+{
+  "network": "mainnet-v1.0",
+  "steps": [
+    {
+      "step": "deploy-budget-app",
+      "appId": 3822868752
+    },
+    {
+      "step": "deploy-escrow-c3",
+      "appId": 3822868802,
+      "txId": "VYQLDH3FJKHWHCVML5S2SFG4IABQ6REBX4HWFVGR2KOOAR5D5T3Q",
+      "explorer": "https://lora.algokit.io/mainnet/transaction/VYQLDH3FJKHWHCVML5S2SFG4IABQ6REBX4HWFVGR2KOOAR5D5T3Q"
+    },
+    {
+      "step": "allow-native-algo",
+      "txId": "GOIYXQDABQQDI5YMNNHVNZDREHNBUDBDCWRTJSJ4PSCEJCWVOXSQ",
+      "paidMicroAlgos": 41300,
+      "explorer": "https://lora.algokit.io/mainnet/transaction/GOIYXQDABQQDI5YMNNHVNZDREHNBUDBDCWRTJSJ4PSCEJCWVOXSQ"
+    },
+    {
+      "step": "fund-arbiter",
+      "txId": "AJRCQY3GMFZEYTFPEYGYDMDMUAGQPRM3ZP4JF64W4MITBCAB3LWA",
+      "explorer": "https://lora.algokit.io/mainnet/transaction/AJRCQY3GMFZEYTFPEYGYDMDMUAGQPRM3ZP4JF64W4MITBCAB3LWA"
+    }
+  ],
+  "budgetAppId": 3822868752,
+  "escrowAppId": 3822868802,
+  "escrowAddress": "ZXSX7C7JFCH5APMYGHMUCYWRESYNOSOYF3ZGF3SS2CDA2W2WLIOGSCNYMY",
+  "approvalBytes": 5906,
+  "owner": "2JTTO7FMBII2KUCD7SFG7OMB6GQDXEWV4MX72DSGFESYLGA7SCPGN54OCI",
+  "treasury": "2JTTO7FMBII2KUCD7SFG7OMB6GQDXEWV4MX72DSGFESYLGA7SCPGN54OCI",
+  "arbiter": "IFGBGKURRD4FTUDQUULGU4VF54LIUS7QTMRWMUML7ZH4P6D7WL23KGWM5U",
+  "feeBps": 250,
+  "maxMicroAlgosPerDeal": "100000000",
+  "apps": {
+    "budget": {
+      "appId": 3822868752,
+      "explorer": "https://lora.algokit.io/mainnet/application/3822868752"
+    },
+    "escrow": {
+      "appId": 3822868802,
+      "address": "ZXSX7C7JFCH5APMYGHMUCYWRESYNOSOYF3ZGF3SS2CDA2W2WLIOGSCNYMY",
+      "explorer": "https://lora.algokit.io/mainnet/application/3822868802"
+    }
+  },
+  "updatedAt": "2026-12-24T18:26:55.504Z"
+}
